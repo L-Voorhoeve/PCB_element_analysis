@@ -1,0 +1,22 @@
+{
+  "source": "Nuss P, Eckelman MJ (2014) Life Cycle Assessment of Metals: A Scientific Synthesis. PLoS ONE 9(7): e101298, Supporting Information S1, Table S38: cradle-to-gate global warming potential per kg of element (kg CO2-eq/kg), weighted by the 2008 supply mix. Values below are read from Table S38 (rounded).",
+  "unit": "kg CO2-eq per kg element",
+  "gwp_kg_co2e_per_kg": {
+    "C": 1.0,
+    "Al": 8.1,
+    "Fe": 1.5,
+    "Cu": 3.9,
+    "Zn": 3.2,
+    "Ni": 6.5,
+    "Sn": 16.1,
+    "Pb": 1.2,
+    "Sb": 6.0,
+    "Bi": 18.0,
+    "Ta": 210.0,
+    "Ag": 140.0,
+    "Pd": 4300.0,
+    "Pt": 12600.0,
+    "Rh": 12900.0,
+    "Au": 15700.0
+  }
+}

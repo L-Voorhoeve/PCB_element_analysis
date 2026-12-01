@@ -1,0 +1,372 @@
+{
+  "composition_source": "experimental overrides literature",
+  "components": [
+    {
+      "label": "resistor",
+      "variant": "0402",
+      "count": 2,
+      "unit_mass_g": 0.001,
+      "total_g": 0.002
+    },
+    {
+      "label": "resistor",
+      "variant": "0603",
+      "count": 1,
+      "unit_mass_g": 0.004,
+      "total_g": 0.004
+    },
+    {
+      "label": "resistor",
+      "variant": "0805",
+      "count": 1,
+      "unit_mass_g": 0.008,
+      "total_g": 0.008
+    },
+    {
+      "label": "mlcc",
+      "variant": "0402",
+      "count": 1,
+      "unit_mass_g": 0.0012,
+      "total_g": 0.0012
+    },
+    {
+      "label": "mlcc",
+      "variant": "0603",
+      "count": 1,
+      "unit_mass_g": 0.0045,
+      "total_g": 0.0045
+    },
+    {
+      "label": "mlcc",
+      "variant": "0805",
+      "count": 1,
+      "unit_mass_g": 0.011,
+      "total_g": 0.011
+    },
+    {
+      "label": "ic",
+      "variant": "soic8",
+      "count": 1,
+      "unit_mass_g": 0.06,
+      "total_g": 0.06
+    },
+    {
+      "label": "ic",
+      "variant": "qfp32",
+      "count": 1,
+      "unit_mass_g": 0.25,
+      "total_g": 0.25
+    },
+    {
+      "label": "ic",
+      "variant": "qfn16",
+      "count": 1,
+      "unit_mass_g": 0.03,
+      "total_g": 0.03
+    },
+    {
+      "label": "connector",
+      "variant": "pin_header_2x5",
+      "count": 1,
+      "unit_mass_g": 0.9,
+      "total_g": 0.9
+    },
+    {
+      "label": "connector",
+      "variant": "usb_c",
+      "count": 1,
+      "unit_mass_g": 0.45,
+      "total_g": 0.45
+    }
+  ],
+  "per_component_elements_g": {
+    "resistor:0402": {
+      "Ag": 0.0002,
+      "Cu": 0.0005600000000000001,
+      "Ni": 0.0004,
+      "Sn": 0.00084
+    },
+    "resistor:0603": {
+      "Ag": 0.0004,
+      "Cu": 0.0011200000000000001,
+      "Ni": 0.0008,
+      "Sn": 0.00168
+    },
+    "resistor:0805": {
+      "Ag": 0.0008,
+      "Cu": 0.0022400000000000002,
+      "Ni": 0.0016,
+      "Sn": 0.00336
+    },
+    "mlcc:0402": {
+      "Ag": 0.000336,
+      "Ni": 0.0003,
+      "Pd": 0.00038399999999999996,
+      "Sn": 0.00017999999999999998
+    },
+    "mlcc:0603": {
+      "Ag": 0.00126,
+      "Ni": 0.001125,
+      "Pd": 0.0014399999999999999,
+      "Sn": 0.0006749999999999999
+    },
+    "mlcc:0805": {
+      "Ag": 0.00308,
+      "Ni": 0.00275,
+      "Pd": 0.0035199999999999997,
+      "Sn": 0.0016499999999999998
+    },
+    "ic:soic8": {
+      "Au": 0.0012,
+      "Cu": 0.033,
+      "Fe": 0.003,
+      "Sn": 0.022799999999999997
+    },
+    "ic:qfp32": {
+      "Au": 0.005,
+      "Cu": 0.1375,
+      "Fe": 0.0125,
+      "Sn": 0.095
+    },
+    "ic:qfn16": {
+      "Au": 0.0006,
+      "Cu": 0.0165,
+      "Fe": 0.0015,
+      "Sn": 0.011399999999999999
+    },
+    "connector:pin_header_2x5": {
+      "Cu": 0.54,
+      "Ni": 0.135,
+      "Sn": 0.225
+    },
+    "connector:usb_c": {
+      "Cu": 0.27,
+      "Ni": 0.0675,
+      "Sn": 0.1125
+    }
+  },
+  "elements": {
+    "Ag": {
+      "mass_kg": 6.076e-06,
+      "mass_g": 0.006076,
+      "crm": false,
+      "srm": false,
+      "value_usd": 0.005411137831382246,
+      "usd_per_kg": 890.5756799509951,
+      "co2e_kg": 0.00085064,
+      "gwp_kg_co2e_per_kg": 140.0
+    },
+    "Au": {
+      "mass_kg": 6.8e-06,
+      "mass_g": 0.0068000000000000005,
+      "crm": false,
+      "srm": false,
+      "value_usd": 0.5216394329266754,
+      "usd_per_kg": 76711.68131274637,
+      "co2e_kg": 0.10676000000000001,
+      "gwp_kg_co2e_per_kg": 15700.0
+    },
+    "Cu": {
+      "mass_kg": 0.00100092,
+      "mass_g": 1.00092,
+      "crm": true,
+      "srm": true,
+      "value_usd": 0.009267933673575682,
+      "usd_per_kg": 9.259415011764858,
+      "co2e_kg": 0.003903588,
+      "gwp_kg_co2e_per_kg": 3.9
+    },
+    "Fe": {
+      "mass_kg": 1.7e-05,
+      "mass_g": 0.017,
+      "crm": false,
+      "srm": false,
+      "value_usd": null,
+      "usd_per_kg": null,
+      "co2e_kg": 2.55e-05,
+      "gwp_kg_co2e_per_kg": 1.5
+    },
+    "Ni": {
+      "mass_kg": 0.00020947499999999998,
+      "mass_g": 0.209475,
+      "crm": true,
+      "srm": true,
+      "value_usd": 0.00351918,
+      "usd_per_kg": 16.8,
+      "co2e_kg": 0.0013615874999999998,
+      "gwp_kg_co2e_per_kg": 6.5
+    },
+    "Pd": {
+      "mass_kg": 5.344e-06,
+      "mass_g": 0.005344,
+      "crm": true,
+      "srm": true,
+      "value_usd": 0.17078270812477145,
+      "usd_per_kg": 31957.842089216214,
+      "co2e_kg": 0.0229792,
+      "gwp_kg_co2e_per_kg": 4300.0
+    },
+    "Sn": {
+      "mass_kg": 0.000475085,
+      "mass_g": 0.475085,
+      "crm": false,
+      "srm": false,
+      "value_usd": 0.015060194499999999,
+      "usd_per_kg": 31.7,
+      "co2e_kg": 0.0076488685,
+      "gwp_kg_co2e_per_kg": 16.1
+    }
+  },
+  "elements_mass_g": {
+    "Ag": 0.006076,
+    "Au": 0.0068000000000000005,
+    "Cu": 1.00092,
+    "Fe": 0.017,
+    "Ni": 0.209475,
+    "Pd": 0.005344,
+    "Sn": 0.475085
+  },
+  "crm": {
+    "total_crm_kg": 0.001215739,
+    "total_srm_kg": 0.001215739,
+    "elements": {
+      "Ag": {
+        "mass_kg": 6.076e-06,
+        "crm": false,
+        "srm": false,
+        "annex_II_entry": null,
+        "annex_I_entry": null
+      },
+      "Au": {
+        "mass_kg": 6.8e-06,
+        "crm": false,
+        "srm": false,
+        "annex_II_entry": null,
+        "annex_I_entry": null
+      },
+      "Cu": {
+        "mass_kg": 0.00100092,
+        "crm": true,
+        "srm": true,
+        "annex_II_entry": "copper",
+        "annex_I_entry": "copper"
+      },
+      "Fe": {
+        "mass_kg": 1.7e-05,
+        "crm": false,
+        "srm": false,
+        "annex_II_entry": null,
+        "annex_I_entry": null
+      },
+      "Ni": {
+        "mass_kg": 0.00020947499999999998,
+        "crm": true,
+        "srm": true,
+        "annex_II_entry": "nickel",
+        "annex_I_entry": "nickel - battery grade"
+      },
+      "Pd": {
+        "mass_kg": 5.344e-06,
+        "crm": true,
+        "srm": true,
+        "annex_II_entry": "platinum group metals",
+        "annex_I_entry": "platinum group metals"
+      },
+      "Sn": {
+        "mass_kg": 0.000475085,
+        "crm": false,
+        "srm": false,
+        "annex_II_entry": null,
+        "annex_I_entry": null
+      }
+    }
+  },
+  "value": {
+    "total_usd": 0.7256805870564047,
+    "elements": {
+      "Ag": {
+        "mass_kg": 6.076e-06,
+        "usd_per_kg": 890.5756799509951,
+        "value_usd": 0.005411137831382246
+      },
+      "Au": {
+        "mass_kg": 6.8e-06,
+        "usd_per_kg": 76711.68131274637,
+        "value_usd": 0.5216394329266754
+      },
+      "Cu": {
+        "mass_kg": 0.00100092,
+        "usd_per_kg": 9.259415011764858,
+        "value_usd": 0.009267933673575682
+      },
+      "Fe": {
+        "mass_kg": 1.7e-05,
+        "usd_per_kg": null,
+        "value_usd": null
+      },
+      "Ni": {
+        "mass_kg": 0.00020947499999999998,
+        "usd_per_kg": 16.8,
+        "value_usd": 0.00351918
+      },
+      "Pd": {
+        "mass_kg": 5.344e-06,
+        "usd_per_kg": 31957.842089216214,
+        "value_usd": 0.17078270812477145
+      },
+      "Sn": {
+        "mass_kg": 0.000475085,
+        "usd_per_kg": 31.7,
+        "value_usd": 0.015060194499999999
+      }
+    }
+  },
+  "co2": {
+    "total_co2e_kg": 0.14352938399999998,
+    "covered_mass_kg": 0.0017207,
+    "elements": {
+      "Ag": {
+        "mass_kg": 6.076e-06,
+        "gwp_kg_co2e_per_kg": 140.0,
+        "co2e_kg": 0.00085064
+      },
+      "Au": {
+        "mass_kg": 6.8e-06,
+        "gwp_kg_co2e_per_kg": 15700.0,
+        "co2e_kg": 0.10676000000000001
+      },
+      "Cu": {
+        "mass_kg": 0.00100092,
+        "gwp_kg_co2e_per_kg": 3.9,
+        "co2e_kg": 0.003903588
+      },
+      "Fe": {
+        "mass_kg": 1.7e-05,
+        "gwp_kg_co2e_per_kg": 1.5,
+        "co2e_kg": 2.55e-05
+      },
+      "Ni": {
+        "mass_kg": 0.00020947499999999998,
+        "gwp_kg_co2e_per_kg": 6.5,
+        "co2e_kg": 0.0013615874999999998
+      },
+      "Pd": {
+        "mass_kg": 5.344e-06,
+        "gwp_kg_co2e_per_kg": 4300.0,
+        "co2e_kg": 0.0229792
+      },
+      "Sn": {
+        "mass_kg": 0.000475085,
+        "gwp_kg_co2e_per_kg": 16.1,
+        "co2e_kg": 0.0076488685
+      }
+    }
+  },
+  "totals": {
+    "mass_g": 1.7207,
+    "crm_g": 1.215739,
+    "srm_g": 1.215739,
+    "value_usd": 0.7256805870564047,
+    "co2e_kg": 0.14352938399999998
+  }
+}

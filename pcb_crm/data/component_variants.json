@@ -1,0 +1,22 @@
+{
+  "note": "Weighed masses per size variant (scale measurements). The YOLO bounding box is used only to select the variant; it never scales the mass.",
+  "resistor": [
+    {"name": "0402", "w_px": 20, "h_px": 10, "mass_g": 0.0010},
+    {"name": "0603", "w_px": 32, "h_px": 16, "mass_g": 0.0040},
+    {"name": "0805", "w_px": 40, "h_px": 20, "mass_g": 0.0080}
+  ],
+  "mlcc": [
+    {"name": "0402", "w_px": 20, "h_px": 10, "mass_g": 0.0012},
+    {"name": "0603", "w_px": 32, "h_px": 16, "mass_g": 0.0045},
+    {"name": "0805", "w_px": 40, "h_px": 20, "mass_g": 0.0110}
+  ],
+  "ic": [
+    {"name": "soic8", "w_px": 80, "h_px": 100, "mass_g": 0.0600},
+    {"name": "qfp32", "w_px": 140, "h_px": 140, "mass_g": 0.2500},
+    {"name": "qfn16", "w_px": 70, "h_px": 70, "mass_g": 0.0300}
+  ],
+  "connector": [
+    {"name": "pin_header_2x5", "w_px": 100, "h_px": 40, "mass_g": 0.9000},
+    {"name": "usb_c", "w_px": 90, "h_px": 35, "mass_g": 0.4500}
+  ]
+}

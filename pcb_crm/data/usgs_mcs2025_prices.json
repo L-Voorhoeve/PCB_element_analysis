@@ -1,0 +1,20 @@
+{
+  "source": "USGS Mineral Commodity Summaries 2025 (ver. 1.2, March 2025), doi:10.3133/mcs2025; 2024 annual average prices",
+  "year": 2024,
+  "currency": "USD",
+  "prices": {
+    "Cu": {"price": 4.20, "unit": "USD/lb", "note": "COMEX refined copper, 2024 average"},
+    "Au": {"price": 2386.0, "unit": "USD/troy_oz", "note": "Engelhard annual average gold price 2024, record high"},
+    "Ag": {"price": 27.70, "unit": "USD/troy_oz", "note": "2024 average silver price"},
+    "Pd": {"price": 994.0, "unit": "USD/troy_oz", "note": "2024 average palladium price"},
+    "Pt": {"price": 956.0, "unit": "USD/troy_oz", "note": "2024 average platinum price"},
+    "Rh": {"price": 4725.0, "unit": "USD/troy_oz", "note": "2024 average rhodium price"},
+    "Sn": {"price": 31700.0, "unit": "USD/t", "note": "2024 average tin price, approx. LME"},
+    "Ni": {"price": 16800.0, "unit": "USD/t", "note": "2024 average nickel price, approx. LME"},
+    "Zn": {"price": 2820.0, "unit": "USD/t", "note": "2024 average zinc price, approx. LME"},
+    "Pb": {"price": 2135.0, "unit": "USD/t", "note": "2024 average lead price, approx. LME"},
+    "Al": {"price": 2535.0, "unit": "USD/t", "note": "2024 average aluminium price, approx. LME"},
+    "Sb": {"price": 22000.0, "unit": "USD/t", "note": "2024 average antimony price, approx.; export-restriction spike"},
+    "Bi": {"price": 18000.0, "unit": "USD/t", "note": "2024 average bismuth price, approx."}
+  }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcb-crm"
+version = "0.1.0"
+description = "PCB critical raw materials pipeline: YOLO detections to CRM/SRM mass, USGS MCS 2025 value, Nuss & Eckelman 2014 cradle-to-gate CO2e, HTML report with periodic table"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+pcb-crm = "pcb_crm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pcb_crm*"]
+
+[tool.setuptools.package-data]
+pcb_crm = ["data/*.json"]

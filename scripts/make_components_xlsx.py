@@ -1,6 +1,10 @@
 import os
+import sys
 
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from import_sem_edx import clean_sem_edx
 
 LITERATURE = pd.DataFrame([
     {"component": "resistor", "element": "Sn", "wt_pct": 40.0, "spec": "bulk", "source": "datasheet SAC305 terminations"},
@@ -20,25 +24,14 @@ LITERATURE = pd.DataFrame([
     {"component": "connector", "element": "Ni", "wt_pct": 15.0, "spec": "interior", "source": "barrier layer"},
 ], columns=["component", "element", "wt_pct", "spec", "source"])
 
-EXPERIMENTAL = pd.DataFrame([
-    {"component": "resistor", "element": "Sn", "wt_pct": 42.0, "spec": "interior", "source": "lab XRF batch 7"},
-    {"component": "resistor", "element": "Sn", "wt_pct": 35.0, "spec": "surface", "source": "lab XRF batch 7"},
-    {"component": "resistor", "element": "Cu", "wt_pct": 28.0, "spec": "interior", "source": "lab XRF batch 7"},
-    {"component": "resistor", "element": "Ni", "wt_pct": 20.0, "spec": "interior", "source": "lab XRF batch 7"},
-    {"component": "resistor", "element": "Ag", "wt_pct": 10.0, "spec": "interior", "source": "lab XRF batch 7"},
-    {"component": "mlcc", "element": "Pd", "wt_pct": 32.0, "spec": "interior", "source": "lab ICP-MS batch 3"},
-    {"component": "mlcc", "element": "Ag", "wt_pct": 28.0, "spec": "interior", "source": "lab ICP-MS batch 3"},
-    {"component": "mlcc", "element": "Ni", "wt_pct": 25.0, "spec": "interior", "source": "lab ICP-MS batch 3"},
-    {"component": "mlcc", "element": "Sn", "wt_pct": 15.0, "spec": "interior", "source": "lab ICP-MS batch 3"},
-], columns=["component", "element", "wt_pct", "spec", "source"])
-
-
 def main(out_path):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    source = os.path.join(os.path.dirname(out_path), "Element_analysis_PCB-components.xlsx")
+    experimental = clean_sem_edx(source)
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
         LITERATURE.to_excel(writer, sheet_name="literature", index=False)
-        EXPERIMENTAL.to_excel(writer, sheet_name="experimental", index=False)
-    print(f"wrote {out_path}")
+        experimental.to_excel(writer, sheet_name="experimental", index=False)
+    print(f"wrote {out_path} ({len(experimental)} SEM-EDX rows in experimental sheet)")
 
 
 if __name__ == "__main__":

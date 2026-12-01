@@ -40,6 +40,8 @@ Outputs: `output/results.json` and `output/report.html`. Or run the demo: `pytho
 
 Sheets `literature` and `experimental`, columns: `component, element, wt_pct, spec, source`. `spec` values such as `interior` / `surface` / `bulk`; `interior` is preferred, otherwise spec-level rows are averaged.
 
+The `experimental` sheet is populated from the SEM-EDX measurements in `data/Element_analysis_PCB-components.xlsx` (sheet `SEM-EDX_results`) by `scripts/import_sem_edx.py`, which parses the hierarchical layout (component → specification of finding → element/mass-percentage pairs), normalizes mass fractions to wt%, and maps component names onto the pipeline labels (`mlcc`, `ic`, `resistor`, `connector`, ...). Regenerate everything with `python scripts/make_components_xlsx.py`; refresh only the experimental sheet with `python scripts/import_sem_edx.py`.
+
 ## Tests
 
 ```bash

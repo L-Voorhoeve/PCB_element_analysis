@@ -48,8 +48,9 @@ The `experimental` sheet is populated from the SEM-EDX measurements in `data/Ele
 
 ```bash
 pip install -r requirements-live.txt
-python -m pcb_crm.live --model best_1280.pt --camera 1 --components data/components.xlsx
-python -m pcb_crm.live --model best_1280.pt --image pcb.jpg --out output/live --show   # single image
+python -m pcb_crm.live --model best_1280.pt --camera 1 --components data/components.xlsx --normalize
+# each SPACE capture saves annotated.png, materials.png, results.json and report.html to --out (default output/live)
+python -m pcb_crm.live --model best_1280.pt --image pcb.jpg --out output/live --show --normalize   # single image
 ```
 
 Model class names are mapped to pipeline component labels via `pcb_crm/data/class_map.json` (MLCC→`mlcc`, Resistor→`resistor`, IC/MOSFET/Transistor→`ic`, ...). Masses: if a component has size variants, the bbox picks the variant (weighed mass); otherwise the typical datasheet-average `typical_mass_g` from `component_variants.json` is used until scale weights are available.

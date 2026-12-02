@@ -155,15 +155,9 @@ def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_
     variants = pipeline.load_variants(variants_path)
     class_map = load_class_map()
     results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map, normalize=normalize)
-    os.makedirs(out_dir, exist_ok=True)
     annotated, _ = draw_predictions(frame, preds, class_colors, f"{'SAHI' if use_sahi else 'YOLO'} ({len(preds)} detections)")
     panel = render_materials_panel(results)
-    cv2.imwrite(os.path.join(out_dir, "annotated.png"), annotated)
-    cv2.imwrite(os.path.join(out_dir, "materials.png"), panel)
-    from .report import write_report
-    write_report(results, os.path.join(out_dir, "report.html"))
-    with open(os.path.join(out_dir, "results.json"), "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2)
+    save_outputs(results, annotated, panel, out_dir)
     if show:
         cv2.imshow("Detections", annotated)
         cv2.imshow("Material estimate", panel)
@@ -186,7 +180,18 @@ def _load_models(model_path, conf):
     return model, detection_model, class_colors
 
 
-def run_live(model_path, camera_index, components_xlsx, conf=CONFIDENCE_THRESHOLD,
+def save_outputs(results, annotated, panel, out_dir):
+    import cv2
+    os.makedirs(out_dir, exist_ok=True)
+    cv2.imwrite(os.path.join(out_dir, "annotated.png"), annotated)
+    cv2.imwrite(os.path.join(out_dir, "materials.png"), panel)
+    from .report import write_report
+    write_report(results, os.path.join(out_dir, "report.html"))
+    with open(os.path.join(out_dir, "results.json"), "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2)
+
+
+def run_live(model_path, camera_index, components_xlsx, out_dir="output/live", conf=CONFIDENCE_THRESHOLD,
              slice_h=SLICE_HEIGHT, slice_w=SLICE_WIDTH,
              overlap_h=OVERLAP_HEIGHT_RATIO, overlap_w=OVERLAP_WIDTH_RATIO,
              variants_path=None, normalize=False):
@@ -217,6 +222,7 @@ def run_live(model_path, camera_index, components_xlsx, conf=CONFIDENCE_THRESHOL
             results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map, normalize=normalize)
             annotated, _ = draw_predictions(frame, preds, class_colors, f"SAHI ({sahi_time:.2f}s)")
             panel = render_materials_panel(results)
+            save_outputs(results, annotated, panel, out_dir)
             cv2.imshow("Detections", annotated)
             cv2.imshow("Material estimate", panel)
             t = results["totals"]
@@ -237,7 +243,7 @@ def main(argv=None):
     parser.add_argument("--camera", type=int, default=1)
     parser.add_argument("--image", default=None, help="process a single image instead of the camera")
     parser.add_argument("--components", default=os.path.join(os.path.dirname(__file__), "..", "data", "components.xlsx"))
-    parser.add_argument("--out", default="output/live")
+    parser.add_argument("--out", default="output/live", help="output dir for report.html/results.json/PNGs (each capture in camera mode, or once in image mode)")
     parser.add_argument("--conf", type=float, default=CONFIDENCE_THRESHOLD)
     parser.add_argument("--no-sahi", action="store_true", help="use plain YOLO instead of SAHI sliced prediction")
     parser.add_argument("--show", action="store_true", help="show window in image mode")
@@ -247,7 +253,7 @@ def main(argv=None):
         run_image(args.image, args.model, args.components, args.out, conf=args.conf,
                   use_sahi=not args.no_sahi, show=args.show, normalize=args.normalize)
     else:
-        run_live(args.model, args.camera, args.components, conf=args.conf, normalize=args.normalize)
+        run_live(args.model, args.camera, args.components, out_dir=args.out, conf=args.conf, normalize=args.normalize)
 
 
 if __name__ == "__main__":

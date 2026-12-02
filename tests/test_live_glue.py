@@ -11,10 +11,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def test_class_map_normalizes_model_names():
     cmap = load_class_map()
+    assert map_class_name("Ceramic Capacitor", cmap) == "mlcc"
     assert map_class_name("MLCC", cmap) == "mlcc"
-    assert map_class_name("Resistor", cmap) == "resistor"
-    assert map_class_name("Crystal Oscillator", cmap) == "oscillator"
+    assert map_class_name("IC", cmap) == "ic"
     assert map_class_name("MOSFET", cmap) == "ic"
+    assert map_class_name("transistor", cmap) == "ic"
+    assert map_class_name("crystal", cmap) == "oscillator"
+    assert map_class_name("THD Capacitor", cmap) == "aluminium_film_capacitor"
+    assert map_class_name("Aluminium Film Capacitor", cmap) == "aluminium_film_capacitor"
+    assert map_class_name("Resistor", cmap) == "resistor"
+
+
+def test_every_mapped_label_has_mass_and_composition():
+    import os
+    from pcb_crm import composition
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cmap = load_class_map()
+    variants = pipeline.load_variants()
+    comp = composition.load_composition(os.path.join(root, "data", "components.xlsx"))["composition"]
+    for model_name, label in cmap.items():
+        entry = variants[label]
+        assert ("variants" in entry) or ("typical_mass_g" in entry), label
+        assert label in comp, label
 
 
 def test_predictions_to_detections_xyxy_to_xywh():

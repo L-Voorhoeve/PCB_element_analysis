@@ -51,7 +51,8 @@ def test_assess_with_synthetic_sahi_style_predictions():
         {"class_name": "MLCC", "bbox": [100, 0, 132, 16], "confidence": 0.8},
     ]
     dets = predictions_to_detections(preds, "frame.jpg", cmap)
-    results = pipeline.assess(dets, comp["composition"], variants)
+    comp_norm = composition.load_composition(os.path.join(ROOT, "data", "components.xlsx"), normalize=True)
+    results = pipeline.assess(dets, comp_norm["composition"], variants, normalize=True)
     assert results["totals"]["mass_g"] == pytest.approx(0.008 + 0.0045, rel=1e-6)
     assert results["totals"]["crm_g"] > 0
-    assert set(results["elements"]) >= {"Cu", "Sn"}
+    assert "Ni" in results["elements"]

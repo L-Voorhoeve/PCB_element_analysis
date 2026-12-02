@@ -1,0 +1,21 @@
+{
+  "note": "Maps YOLO model class names (case-insensitive) to pipeline component labels used in component_variants.json and components.xlsx",
+  "map": {
+    "mlcc": "mlcc",
+    "resistor": "resistor",
+    "ic": "ic",
+    "ic's": "ic",
+    "chips (ic's)": "ic",
+    "transistor": "ic",
+    "mosfet": "ic",
+    "crystal oscillator": "oscillator",
+    "oscillator": "oscillator",
+    "aluminium film capacitor": "aluminium_film_capacitor",
+    "tantalum capacitor": "tantalum_capacitor",
+    "coil": "coil",
+    "inductor": "coil",
+    "connector": "connector",
+    "connector header": "connector",
+    "connector socket": "connector"
+  }
+}

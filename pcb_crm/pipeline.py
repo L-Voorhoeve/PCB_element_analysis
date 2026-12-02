@@ -13,14 +13,8 @@ def load_variants(path=None):
         return json.load(f)
 
 
-def run(detections_path, components_xlsx, out_dir, normalize=False, variants_path=None):
-    os.makedirs(out_dir, exist_ok=True)
-    variants = load_variants(variants_path)
-    detections = detection.load_detections(detections_path)
+def assess(detections, comp_map, variants, normalize=False, composition_source=""):
     comp_masses = detection.component_masses(detections, variants)
-
-    comp_data = composition.load_composition(components_xlsx, normalize=normalize)
-    comp_map = comp_data["composition"]
 
     element_masses_kg = {}
     per_component_elements = {}
@@ -54,7 +48,7 @@ def run(detections_path, components_xlsx, out_dir, normalize=False, variants_pat
         }
 
     results = {
-        "composition_source": comp_data["source"] + (" (normalized to 100 wt%)" if normalize else ""),
+        "composition_source": (composition_source or "composition") + (" (normalized to 100 wt%)" if normalize else ""),
         "components": comp_masses,
         "per_component_elements_g": per_component_elements,
         "elements": elements,
@@ -70,6 +64,16 @@ def run(detections_path, components_xlsx, out_dir, normalize=False, variants_pat
             "co2e_kg": co2_result["total_co2e_kg"],
         },
     }
+
+    return results
+
+
+def run(detections_path, components_xlsx, out_dir, normalize=False, variants_path=None):
+    os.makedirs(out_dir, exist_ok=True)
+    variants = load_variants(variants_path)
+    detections = detection.load_detections(detections_path)
+    comp_data = composition.load_composition(components_xlsx, normalize=normalize)
+    results = assess(detections, comp_data["composition"], variants, normalize=normalize, composition_source=comp_data["source"])
 
     results_path = os.path.join(out_dir, "results.json")
     with open(results_path, "w", encoding="utf-8") as f:

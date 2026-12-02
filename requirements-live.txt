@@ -1,0 +1,4 @@
+-r requirements.txt
+ultralytics>=8.3
+sahi>=0.11
+opencv-python>=4.8

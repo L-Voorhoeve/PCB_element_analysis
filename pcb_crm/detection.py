@@ -35,6 +35,8 @@ def load_detections(path):
 
 def pick_variant(label, w_px, h_px, variants):
     table = variants.get(label)
+    if isinstance(table, dict):
+        table = table.get("variants")
     if not table:
         raise KeyError(f"no size variants registered for component '{label}'")
     best = None
@@ -50,9 +52,24 @@ def pick_variant(label, w_px, h_px, variants):
 def component_masses(detections, variants):
     groups = {}
     for det in detections:
-        v = pick_variant(det.label, det.w, det.h, variants)
-        key = (det.label, v["name"])
-        g = groups.setdefault(key, {"label": det.label, "variant": v["name"], "count": 0, "unit_mass_g": float(v["mass_g"]), "total_g": 0.0})
+        entry = variants.get(det.label)
+        if entry is None:
+            raise KeyError(f"no size variants registered for component '{det.label}'")
+        if isinstance(entry, dict) and entry.get("variants"):
+            v = pick_variant(det.label, det.w, det.h, variants)
+            vname = v["name"]
+            unit = float(v["mass_g"])
+        elif isinstance(entry, dict) and entry.get("typical_mass_g") is not None:
+            vname = "typical"
+            unit = float(entry["typical_mass_g"])
+        elif isinstance(entry, list):
+            v = pick_variant(det.label, det.w, det.h, variants)
+            vname = v["name"]
+            unit = float(v["mass_g"])
+        else:
+            raise KeyError(f"no mass information for component '{det.label}'")
+        key = (det.label, vname)
+        g = groups.setdefault(key, {"label": det.label, "variant": vname, "count": 0, "unit_mass_g": unit, "total_g": 0.0})
         g["count"] += 1
-        g["total_g"] += g["unit_mass_g"]
+        g["total_g"] += unit
     return list(groups.values())

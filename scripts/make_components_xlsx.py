@@ -22,6 +22,8 @@ LITERATURE = pd.DataFrame([
     {"component": "connector", "element": "Cu", "wt_pct": 60.0, "spec": "interior", "source": "contacts"},
     {"component": "connector", "element": "Sn", "wt_pct": 25.0, "spec": "surface", "source": "plating"},
     {"component": "connector", "element": "Ni", "wt_pct": 15.0, "spec": "interior", "source": "barrier layer"},
+    {"component": "oscillator", "element": "Si", "wt_pct": 46.7, "spec": "bulk", "source": "quartz crystal SiO2"},
+    {"component": "oscillator", "element": "O", "wt_pct": 53.3, "spec": "bulk", "source": "quartz crystal SiO2"},
 ], columns=["component", "element", "wt_pct", "spec", "source"])
 
 def main(out_path):

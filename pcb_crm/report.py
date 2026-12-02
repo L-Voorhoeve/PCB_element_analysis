@@ -68,7 +68,7 @@ def render_periodic_table(element_masses_g, crm_info):
         for group in range(1, 19):
             row.append(cells.get((period, group), '<div class="cell empty"></div>'))
         rows_html.append("".join(row))
-    grid = "".join(f'<div class="prow">{"".join(row)}</div>' for row in [rows_html])
+    grid = "".join(f'<div class="prow">{r}</div>' for r in rows_html)
     return grid
 
 

@@ -137,23 +137,24 @@ def render_materials_panel(results, title="Material estimate", width=460):
 
 def assess_frame(predictions, image_name, comp_map, variants, class_map, normalize=False):
     detections = predictions_to_detections(predictions, image_name, class_map)
-    return pipeline.assess(detections, comp_map, variants, normalize=normalize)
+    return pipeline.assess(detections, comp_map, variants, normalize=normalize,
+                           composition_source="components.xlsx")
 
 
 def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_THRESHOLD,
               use_sahi=True, slice_h=SLICE_HEIGHT, slice_w=SLICE_WIDTH,
               overlap_h=OVERLAP_HEIGHT_RATIO, overlap_w=OVERLAP_WIDTH_RATIO,
-              variants_path=None, show=False):
+              variants_path=None, show=False, normalize=False):
     import cv2
     frame = cv2.imread(image_path)
     if frame is None:
         raise RuntimeError(f"could not read image: {image_path}")
     model, detection_model, class_colors = _load_models(model_path, conf)
     preds = sahi_predict(frame, detection_model, slice_h, slice_w, overlap_h, overlap_w) if use_sahi else yolo_predict(frame, model, conf)
-    comp_data = composition.load_composition(components_xlsx)
+    comp_data = composition.load_composition(components_xlsx, normalize=normalize)
     variants = pipeline.load_variants(variants_path)
     class_map = load_class_map()
-    results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map)
+    results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map, normalize=normalize)
     os.makedirs(out_dir, exist_ok=True)
     annotated, _ = draw_predictions(frame, preds, class_colors, f"{'SAHI' if use_sahi else 'YOLO'} ({len(preds)} detections)")
     panel = render_materials_panel(results)
@@ -188,11 +189,11 @@ def _load_models(model_path, conf):
 def run_live(model_path, camera_index, components_xlsx, conf=CONFIDENCE_THRESHOLD,
              slice_h=SLICE_HEIGHT, slice_w=SLICE_WIDTH,
              overlap_h=OVERLAP_HEIGHT_RATIO, overlap_w=OVERLAP_WIDTH_RATIO,
-             variants_path=None):
+             variants_path=None, normalize=False):
     import cv2
     import time
     model, detection_model, class_colors = _load_models(model_path, conf)
-    comp_data = composition.load_composition(components_xlsx)
+    comp_data = composition.load_composition(components_xlsx, normalize=normalize)
     variants = pipeline.load_variants(variants_path)
     class_map = load_class_map()
 
@@ -213,7 +214,7 @@ def run_live(model_path, camera_index, components_xlsx, conf=CONFIDENCE_THRESHOL
             t0 = time.perf_counter()
             preds = sahi_predict(frame, detection_model, slice_h, slice_w, overlap_h, overlap_w)
             sahi_time = time.perf_counter() - t0
-            results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map)
+            results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map, normalize=normalize)
             annotated, _ = draw_predictions(frame, preds, class_colors, f"SAHI ({sahi_time:.2f}s)")
             panel = render_materials_panel(results)
             cv2.imshow("Detections", annotated)
@@ -240,12 +241,13 @@ def main(argv=None):
     parser.add_argument("--conf", type=float, default=CONFIDENCE_THRESHOLD)
     parser.add_argument("--no-sahi", action="store_true", help="use plain YOLO instead of SAHI sliced prediction")
     parser.add_argument("--show", action="store_true", help="show window in image mode")
+    parser.add_argument("--normalize", action="store_true", help="normalize each component composition to 100 wt%%")
     args = parser.parse_args(argv)
     if args.image:
         run_image(args.image, args.model, args.components, args.out, conf=args.conf,
-                  use_sahi=not args.no_sahi, variants_path=None, show=args.show)
+                  use_sahi=not args.no_sahi, show=args.show, normalize=args.normalize)
     else:
-        run_live(args.model, args.camera, args.components, conf=args.conf)
+        run_live(args.model, args.camera, args.components, conf=args.conf, normalize=args.normalize)
 
 
 if __name__ == "__main__":

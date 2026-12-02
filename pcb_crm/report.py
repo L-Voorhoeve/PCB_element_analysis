@@ -49,7 +49,14 @@ def render_periodic_table(element_masses_g, crm_info):
         elif is_crm:
             title += " — CRM (Annex II)"
         mass_txt = f'<div class="mass">{_fmt(mass, 6)}</div>' if mass > 0 else ""
-        badge = '<span class="badge srm">S</span>' if is_srm else ('<span class="badge crm">C</span>' if is_crm else "")
+        if is_srm and is_crm:
+            badge = '<span class="badge srm">S</span><span class="badge crm">C</span>'
+        elif is_srm:
+            badge = '<span class="badge srm">S</span>'
+        elif is_crm:
+            badge = '<span class="badge crm">C</span>'
+        else:
+            badge = ""
         cells[(info["period"], info["group"])] = (
             f'<div class="cell" style="{style}" title="{html.escape(title)}">'
             f'<div class="num">{info["number"]}</div>'
@@ -86,7 +93,7 @@ def render_report(results, title="PCB Critical Raw Materials Report"):
             _fmt(e["mass_g"]),
             _fmt(e.get("value_usd"), 2) if e.get("value_usd") is not None else "—",
             _fmt(e.get("co2e_kg"), 4) if e.get("co2e_kg") is not None else "—",
-            '<span class="badge srm">SRM</span>' if e.get("srm") else ('<span class="badge crm">CRM</span>' if e.get("crm") else ""),
+            '<span class="badge srm">SRM</span><span class="badge crm">CRM</span>' if e.get("srm") and e.get("crm") else ('<span class="badge srm">SRM</span>' if e.get("srm") else ('<span class="badge crm">CRM</span>' if e.get("crm") else "")),
         ])
     crm_rows = [
         [el, e["annex_II_entry"] or "", e["annex_I_entry"] or "", _fmt(e["mass_kg"] * 1000.0)]
@@ -136,7 +143,7 @@ td:first-child {{ text-align: left; }}
   <div class="kpi"><div class="v">{_fmt(results['totals']['co2e_kg'], 4)} kg</div><div class="l">Cradle-to-gate CO2e (Nuss &amp; Eckelman 2014 S38)</div></div>
 </div>
 <h2>Periodic table of contained elements</h2>
-<p class="legend"><span><span class="badge crm">C</span> critical raw material (Annex II)</span><span><span class="badge srm">S</span> strategic raw material (Annex I)</span><span>cell shade ∝ log₁₀ mass</span></p>
+<p class="legend"><span><span class="badge crm">C</span> critical raw material (Annex II, 34 CRMs)</span><span><span class="badge srm">S</span> strategic raw material (Annex I, 17 SRMs — a subset of the CRMs)</span><span>cell shade ∝ log₁₀ mass</span></p>
 <div class="pwrap"><div class="pgrid">{render_periodic_table(results['elements_mass_g'], results['crm'])}</div></div>
 <h2>Detected components (bbox picks size variant; mass is the weighed variant mass)</h2>
 {_table(["Component", "Variant", "Count", "Unit mass (g)", "Total (g)"], comp_rows)}

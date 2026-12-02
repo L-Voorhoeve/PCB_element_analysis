@@ -15,6 +15,17 @@ def test_crm_srm_classification():
     assert len(annex["raw"]["annex_II_critical_raw_materials"]) == 34
 
 
+def test_pgm_and_cu_ni_are_both_crm_and_srm():
+    annex = crm.load_annex()
+    res = crm.classify({"Pd": 1e-4, "Pt": 1e-4, "Cu": 0.01, "Ni": 0.01, "Ta": 0.01, "Hf": 0.01}, annex)
+    for el in ["Pd", "Pt", "Cu", "Ni"]:
+        assert res["elements"][el]["crm"] is True
+        assert res["elements"][el]["srm"] is True
+    for el in ["Ta", "Hf"]:
+        assert res["elements"][el]["crm"] is True
+        assert res["elements"][el]["srm"] is False
+
+
 def test_value_usd_per_kg_conversion_and_total():
     prices = value.load_prices()
     per_kg = prices["usd_per_kg"]

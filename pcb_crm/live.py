@@ -107,9 +107,7 @@ def draw_predictions(image, predictions, class_colors, title):
     return annotated, class_counts
 
 
-def draw_materials_panel(image, results, title="Material estimate"):
-    import cv2
-    panel_w = 460
+def materials_lines(results, title="Material estimate"):
     lines = [title, ""]
     for c in results["components"]:
         lines.append(f"{c['label']} [{c['variant']}]: x{c['count']}  {c['total_g']:.4f} g")
@@ -121,16 +119,20 @@ def draw_materials_panel(image, results, title="Material estimate"):
     t = results["totals"]
     lines += ["", f"CRM {t['crm_g']:.4f} g | SRM {t['srm_g']:.4f} g",
               f"value ${t['value_usd']:.2f} | CO2e {t['co2e_kg']:.4f} kg"]
+    return lines
+
+
+def render_materials_panel(results, title="Material estimate", width=460):
+    import cv2
+    import numpy as np
+    lines = materials_lines(results, title)
     panel_h = 30 + 24 * len(lines)
-    overlay = image.copy()
-    h, w = image.shape[:2]
-    cv2.rectangle(overlay, (w - panel_w - 5, 5), (w - 5, panel_h), (30, 30, 30), -1)
-    cv2.addWeighted(overlay, 0.75, image, 0.25, 0, image)
+    panel = np.full((panel_h, width, 3), 30, dtype=np.uint8)
     y = 30
     for line in lines:
-        cv2.putText(image, line, (w - panel_w + 5, y), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+        cv2.putText(panel, line, (10, y), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
         y += 24
-    return image
+    return panel
 
 
 def assess_frame(predictions, image_name, comp_map, variants, class_map, normalize=False):
@@ -154,14 +156,16 @@ def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_
     results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map)
     os.makedirs(out_dir, exist_ok=True)
     annotated, _ = draw_predictions(frame, preds, class_colors, f"{'SAHI' if use_sahi else 'YOLO'} ({len(preds)} detections)")
-    annotated = draw_materials_panel(annotated, results)
+    panel = render_materials_panel(results)
     cv2.imwrite(os.path.join(out_dir, "annotated.png"), annotated)
+    cv2.imwrite(os.path.join(out_dir, "materials.png"), panel)
     from .report import write_report
     write_report(results, os.path.join(out_dir, "report.html"))
     with open(os.path.join(out_dir, "results.json"), "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     if show:
-        cv2.imshow("PCB materials", annotated)
+        cv2.imshow("Detections", annotated)
+        cv2.imshow("Material estimate", panel)
         cv2.waitKey(0)
         cv2.destroyAllWindows()
     return results
@@ -211,15 +215,17 @@ def run_live(model_path, camera_index, components_xlsx, conf=CONFIDENCE_THRESHOL
             sahi_time = time.perf_counter() - t0
             results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map)
             annotated, _ = draw_predictions(frame, preds, class_colors, f"SAHI ({sahi_time:.2f}s)")
-            annotated = draw_materials_panel(annotated, results)
-            cv2.imshow("Detection + material estimate", annotated)
+            panel = render_materials_panel(results)
+            cv2.imshow("Detections", annotated)
+            cv2.imshow("Material estimate", panel)
             t = results["totals"]
             print(f"SAHI: {len(preds)} detections | {sahi_time:.3f} s | "
                   f"mass {t['mass_g']:.3f} g | CRM {t['crm_g']:.4f} g | SRM {t['srm_g']:.4f} g | "
                   f"value ${t['value_usd']:.2f} | CO2e {t['co2e_kg']:.4f} kg")
-            print("Press any key in the result window to continue...")
+            print("Press any key in a result window to continue...")
             cv2.waitKey(0)
-            cv2.destroyWindow("Detection + material estimate")
+            cv2.destroyWindow("Detections")
+            cv2.destroyWindow("Material estimate")
     cap.release()
     cv2.destroyAllWindows()
 

@@ -30,10 +30,31 @@ SEARCH_QUERIES = {
 FIELDS = ["class_label", "query", "image_url", "local_path", "sha1", "status", "notes"]
 
 
-def _fetch(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (pcb-crm-research)"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0",
+]
+
+
+def _fetch(url, timeout=25, retries=3):
+    import time
+    last = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENTS[attempt % len(USER_AGENTS)], "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            time.sleep(1.5 * (attempt + 1))
+    raise last
+
+
+def search_openverse(query, limit=10):
+    api = f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(query)}&page_size={limit}&license_type=all"
+    data = json.loads(_fetch(api))
+    return [r["url"] for r in data.get("results", []) if r.get("url") and r.get("width", 0) >= 200]
 
 
 def search_commons(query, limit=10):
@@ -49,15 +70,28 @@ def search_commons(query, limit=10):
     return out
 
 
+def search_bing(query, limit=10):
+    html = _fetch("https://www.bing.com/images/search?q=" + urllib.parse.quote(query)).decode("utf-8", "ignore")
+    return re.findall(r'murl&quot;:&quot;(https?://[^&]+)', html)[:limit]
+
+
 def search_duckduckgo(query, limit=10):
-    html = _fetch("https://duckduckgo.com/?q=" + urllib.parse.quote(query + " images"))
-    m = re.search(r'vqd="([\d-]+)"', html.decode("utf-8", "ignore"))
+    html = _fetch("https://duckduckgo.com/?q=" + urllib.parse.quote(query + " images")).decode("utf-8", "ignore")
+    m = re.search(r'vqd="([\d-]+)"', html)
     if not m:
         return []
     vqd = m.group(1)
     api = f"https://duckduckgo.com/i.js?l=us-en&o=json&q={urllib.parse.quote(query)}&vqd={vqd}"
     data = json.loads(_fetch(api))
     return [r["image"] for r in data.get("results", [])[:limit] if r.get("image")]
+
+
+BACKENDS = {
+    "openverse": search_openverse,
+    "commons": search_commons,
+    "bing": search_bing,
+    "duckduckgo": search_duckduckgo,
+}
 
 
 def fetch(out_dir, queries=None, limit_per_query=10, backend="duckduckgo"):
@@ -68,16 +102,23 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="duckduckgo"):
         with open(manifest_path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
     known = {r["sha1"] for r in rows if r.get("sha1")}
-    searcher = search_duckduckgo if backend == "duckduckgo" else search_commons
+    backend_order = [backend] if backend != "auto" else ["openverse", "commons", "bing", "duckduckgo"]
     queries = queries or SEARCH_QUERIES
     for label, qs in queries.items():
         folder = os.path.join(out_dir, label)
         os.makedirs(folder, exist_ok=True)
         for q in qs:
-            try:
-                urls = searcher(q, limit_per_query)
-            except Exception as e:
-                print(f"[warn] search failed for {q!r}: {e}")
+            urls = []
+            for b in backend_order:
+                try:
+                    urls = BACKENDS[b](q, limit_per_query)
+                    if urls:
+                        print(f"[ok] {b}: {len(urls)} results for {q!r}")
+                        break
+                except Exception as e:
+                    print(f"[warn] {b} failed for {q!r}: {e}")
+            if not urls:
+                print(f"[warn] all backends failed for {q!r}")
                 continue
             for u in urls:
                 try:
@@ -174,7 +215,7 @@ def main(argv=None):
     p = sub.add_parser("fetch", help="search and download images per class")
     p.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "web_images"))
     p.add_argument("--limit", type=int, default=10, help="max images per query")
-    p.add_argument("--backend", default="duckduckgo", choices=["duckduckgo", "commons"])
+    p.add_argument("--backend", default="auto", choices=["auto", "openverse", "commons", "bing", "duckduckgo"], help="auto = try openverse, commons, bing, duckduckgo in order until one works")
     p.add_argument("--classes", default=None, help="comma-separated class labels to fetch (default: all)")
     a = sub.add_parser("approve", help="interactive approval of pending images")
     a.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "web_images"))

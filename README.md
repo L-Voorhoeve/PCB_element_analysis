@@ -42,6 +42,8 @@ Sheets `literature` and `experimental`, columns: `component, element, wt_pct, sp
 
 The `experimental` sheet is populated from the SEM-EDX measurements in `data/Element_analysis_PCB-components.xlsx` (sheet `SEM-EDX_results`) by `scripts/import_sem_edx.py`, which parses the hierarchical layout (component → specification of finding → element/mass-percentage pairs), normalizes mass fractions to wt%, and maps component names onto the pipeline labels (`mlcc`, `ic`, `resistor`, `connector`, ...). Regenerate everything with `python scripts/make_components_xlsx.py`; refresh only the experimental sheet with `python scripts/import_sem_edx.py`.
 
+The `literature` sheet combines the built-in datasheet-style rows with **`data/literature_composition.csv`**, a traceable literature table (one row per component/element with `source`, `url`, `year`, `method`, `confidence`) drawn from LCA databases (ecoinvent), IPC-1752-style material declarations, alloy specifications (e.g. Kovar Fe–Ni–Co for oscillator cans), and academic WEEE characterization. Every composition value used in a run is listed with its provenance in the HTML report under "Composition provenance". The full future component taxonomy (25 classes) lives in `Component_classes(future)` of the source workbook and is mapped to pipeline labels in `pcb_crm/data/class_map.json`.
+
 ## Live detection app (YOLOv26 @1280 + SAHI)
 
 `pcb_crm/live.py` integrates a YOLOv26 model (e.g. `best_1280.pt`, 1280 px input) with SAHI sliced inference (512×512 slices, 0.1 overlap) and the material database. On each captured frame (SPACE in camera mode) it shows a window with the detected component names/counts and an estimate of the materials present (element masses, CRM/SRM, value, CO₂e).

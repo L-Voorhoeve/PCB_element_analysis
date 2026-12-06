@@ -99,6 +99,12 @@ def render_report(results, title="PCB Critical Raw Materials Report"):
         [el, e["annex_II_entry"] or "", e["annex_I_entry"] or "", _fmt(e["mass_kg"] * 1000.0)]
         for el, e in results["crm"]["elements"].items() if e["crm"]
     ]
+    src_rows = [
+        [r.get("component", ""), r.get("element", ""), _fmt(r.get("wt_pct", 0)), r.get("spec", ""),
+         r.get("source", ""), r.get("method", ""), r.get("year", ""), r.get("confidence", ""),
+         f'<a href="{html.escape(str(r.get("url", "")))}">{html.escape(str(r.get("url", "")))[:40]}</a>' if r.get("url") else ""]
+        for r in results.get("composition_rows", [])
+    ]
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -151,6 +157,8 @@ td:first-child {{ text-align: left; }}
 {_table(["Element", "Mass (g)", "Value (USD)", "CO2e (kg)", "Status"], el_rows)}
 <h2>EU critical / strategic raw materials (Reg. (EU) 2024/1252)</h2>
 {_table(["Element", "Annex II CRM entry", "Annex I SRM entry", "Mass (g)"], crm_rows)}
+<h2>Composition provenance (literature vs SEM-EDX)</h2>
+{_table(["Component", "Element", "wt%", "spec", "source", "method", "year", "confidence", "url"], src_rows)}
 </body>
 </html>"""
     return doc

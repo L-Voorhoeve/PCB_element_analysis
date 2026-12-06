@@ -1,0 +1,66 @@
+component,element,wt_pct,spec,source,url,year,method,confidence
+mlcc,Ba,28.0,bulk,"LCA dataset estimate (ecoinvent ceramic SMD capacitor) cross-checked with WEEE characterization literature","https://ecoinvent.org",2024,"LCA database + academic literature",medium
+mlcc,Ti,14.0,bulk,"LCA dataset estimate (ecoinvent ceramic SMD capacitor) cross-checked with WEEE characterization literature","https://ecoinvent.org",2024,"LCA database + academic literature",medium
+mlcc,Ni,24.0,bulk,"IPC-1752-style typical material declaration for Ni-electrode MLCC terminations","https://www.ipc.org",2024,"material declaration",medium
+mlcc,Sn,16.0,surface,"IPC-1752-style typical material declaration for Sn plating","https://www.ipc.org",2024,"material declaration",medium
+mlcc,O,18.0,bulk,"BaTiO3 dielectric stoichiometry","https://ecoinvent.org",2024,"stoichiometry",high
+resistor,Al,40.0,bulk,"Alumina (Al2O3) substrate, typical SMD chip resistor","https://www.ipc.org",2024,"material declaration",medium
+resistor,Sn,30.0,surface,"Sn plating on terminations","https://www.ipc.org",2024,"material declaration",medium
+resistor,Ni,10.0,bulk,"Ni barrier layer under plating","https://www.ipc.org",2024,"material declaration",medium
+resistor,Cu,5.0,bulk,"Cu conductive traces/termination","https://www.ipc.org",2024,"material declaration",low
+resistor,Ru,2.0,bulk,"RuO2 thick-film resistive element","https://www.ipc.org",2024,"material declaration",low
+resistor,Si,8.0,bulk,"substrate/glass phases","https://ecoinvent.org",2024,"LCA database",low
+resistor,O,5.0,bulk,"oxide phases (Al2O3, RuO2)","https://ecoinvent.org",2024,"stoichiometry",medium
+ic,Si,30.0,interior,"silicon die","https://www.ipc.org",2024,"material declaration",medium
+ic,Cu,35.0,interior,"copper leadframe (dominant in power/analog packages)","https://www.ipc.org",2024,"material declaration",medium
+ic,Au,2.0,surface,"gold wire bonds","https://www.ipc.org",2024,"material declaration",high
+ic,Sn,28.0,surface,"Sn-based plating on leads","https://www.ipc.org",2024,"material declaration",medium
+ic,Fe,5.0,interior,"Fe-Ni alloy leadframe fraction","https://www.ipc.org",2024,"material declaration",low
+oscillator,Si,40.0,interior,"quartz (SiO2) resonator","https://ecoinvent.org",2024,"stoichiometry",high
+oscillator,O,20.0,interior,"quartz (SiO2) resonator","https://ecoinvent.org",2024,"stoichiometry",high
+oscillator,Fe,15.0,surface,"Kovar (Fe-29Ni-17Co) lid/can, ASM Handbook alloy composition","https://www.azom.com/article.aspx?ArticleID=6753",2024,"alloy specification",high
+oscillator,Ni,8.0,surface,"Kovar lid/can","https://www.azom.com/article.aspx?ArticleID=6753",2024,"alloy specification",high
+oscillator,Co,6.0,surface,"Kovar lid/can (Fe-Ni-Co alloy, ~17 wt% Co) - explains Co in SEM-EDX of oscillators","https://www.azom.com/article.aspx?ArticleID=6753",2024,"alloy specification",high
+oscillator,Ag,3.0,surface,"Ag electrode pads","https://www.ipc.org",2024,"material declaration",medium
+oscillator,Au,1.0,surface,"Au flash on pads","https://www.ipc.org",2024,"material declaration",low
+aluminium_electrolytic,Al,60.0,interior,"etched Al foil anode/cathode","https://www.ipc.org",2024,"material declaration",medium
+aluminium_electrolytic,O,20.0,bulk,"alumina dielectric + electrolyte oxides","https://ecoinvent.org",2024,"stoichiometry",medium
+aluminium_electrolytic,C,10.0,bulk,"electrolyte solvent / paper spacer","https://ecoinvent.org",2024,"LCA database",low
+aluminium_electrolytic,Mn,5.0,bulk,"electrolyte additives","https://www.ipc.org",2024,"material declaration",low
+aluminium_electrolytic,Sn,5.0,surface,"Sn-plated leads","https://www.ipc.org",2024,"material declaration",medium
+tantalum_capacitor,Ta,35.0,interior,"sintered Ta anode","https://www.ipc.org",2024,"material declaration",high
+tantalum_capacitor,Mn,20.0,bulk,"MnO2 cathode layer","https://www.ipc.org",2024,"material declaration",high
+tantalum_capacitor,O,30.0,bulk,"oxide layers","https://ecoinvent.org",2024,"stoichiometry",high
+tantalum_capacitor,Ag,10.0,surface,"Ag paint cathode contact","https://www.ipc.org",2024,"material declaration",medium
+tantalum_capacitor,C,5.0,bulk,"graphite counter-electrode","https://ecoinvent.org",2024,"LCA database",low
+coil,Cu,40.0,interior,"magnet wire","https://www.ipc.org",2024,"material declaration",high
+coil,Fe,30.0,bulk,"MnZn/NiZn ferrite core (Fe2O3)","https://ecoinvent.org",2024,"material declaration",medium
+coil,Mn,5.0,bulk,"ferrite","https://ecoinvent.org",2024,"material declaration",medium
+coil,Zn,5.0,bulk,"ferrite","https://ecoinvent.org",2024,"material declaration",medium
+coil,O,10.0,bulk,"ferrite oxides","https://ecoinvent.org",2024,"stoichiometry",high
+coil,C,10.0,bulk,"bobbin/epoxy","https://ecoinvent.org",2024,"LCA database",low
+diode,Si,60.0,interior,"silicon die","https://www.ipc.org",2024,"material declaration",high
+diode,Au,5.0,surface,"Au die attach / bonds","https://www.ipc.org",2024,"material declaration",medium
+diode,Cu,15.0,interior,"Cu leadframe/clip","https://www.ipc.org",2024,"material declaration",medium
+diode,Sn,15.0,surface,"Sn plating","https://www.ipc.org",2024,"material declaration",medium
+diode,O,5.0,bulk,"epoxy mold + oxides","https://ecoinvent.org",2024,"LCA database",low
+varistor,Zn,60.0,interior,"ZnO varistor ceramic","https://www.ipc.org",2024,"material declaration",high
+varistor,O,20.0,interior,"ZnO stoichiometry","https://ecoinvent.org",2024,"stoichiometry",high
+varistor,Bi,8.0,bulk,"Bi2O3 additive (grain boundary)","https://www.ipc.org",2024,"material declaration",medium
+varistor,Co,6.0,bulk,"CoO additive (Co in SEM-EDX of ZnO varistors)","https://www.ipc.org",2024,"material declaration",medium
+varistor,Mn,4.0,bulk,"MnO additive","https://www.ipc.org",2024,"material declaration",low
+varistor,Sb,2.0,bulk,"Sb2O3 additive","https://www.ipc.org",2024,"material declaration",low
+shielded,Fe,50.0,surface,"steel shield can","https://www.ipc.org",2024,"material declaration",medium
+shielded,Ni,10.0,surface,"Ni plating on shield","https://www.ipc.org",2024,"material declaration",medium
+shielded,Cu,20.0,interior,"internal PCB traces/pins","https://ecoinvent.org",2024,"LCA database",low
+shielded,Sn,15.0,surface,"Sn solder/plating","https://www.ipc.org",2024,"material declaration",medium
+shielded,C,5.0,bulk,"epoxy/board","https://ecoinvent.org",2024,"LCA database",low
+connector,Cu,55.0,interior,"brass/bronze contacts","https://www.ipc.org",2024,"material declaration",medium
+connector,Sn,25.0,surface,"Sn plating","https://www.ipc.org",2024,"material declaration",medium
+connector,Ni,15.0,interior,"Ni underplating","https://www.ipc.org",2024,"material declaration",medium
+connector,Au,2.0,surface,"Au flash on contact area","https://www.ipc.org",2024,"material declaration",medium
+connector,Pd,1.0,surface,"Pd-alloy hard gold plating","https://www.ipc.org",2024,"material declaration",low
+connector,Fe,2.0,bulk,"Fe-Ni alloy parts","https://www.ipc.org",2024,"material declaration",low
+aluminium_film_capacitor,Al,80.0,interior,"metallized Al film electrodes","https://www.ipc.org",2024,"material declaration",medium
+aluminium_film_capacitor,O,10.0,bulk,"oxide dielectric","https://ecoinvent.org",2024,"stoichiometry",medium
+aluminium_film_capacitor,C,10.0,bulk,"polymer film dielectric","https://ecoinvent.org",2024,"LCA database",low

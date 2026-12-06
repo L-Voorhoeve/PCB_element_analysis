@@ -74,6 +74,7 @@ def run(detections_path, components_xlsx, out_dir, normalize=False, variants_pat
     detections = detection.load_detections(detections_path)
     comp_data = composition.load_composition(components_xlsx, normalize=normalize)
     results = assess(detections, comp_data["composition"], variants, normalize=normalize, composition_source=comp_data["source"])
+    results["composition_rows"] = comp_data.get("rows", [])
 
     results_path = os.path.join(out_dir, "results.json")
     with open(results_path, "w", encoding="utf-8") as f:

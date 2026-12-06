@@ -81,61 +81,70 @@
   ],
   "per_component_elements_g": {
     "resistor:0402": {
-      "Ag": 2.620545073375262e-05,
-      "Al": 0.0005241090146750523,
-      "Cu": 0.00031446540880503143,
-      "Fe": 9.433962264150943e-05,
-      "Ni": 0.00020964360587002095,
-      "Pb": 0.00031446540880503143,
-      "Si": 7.442348008385744e-05,
-      "Sn": 0.0004192872117400419,
-      "Ti": 2.3060796645702303e-05
+      "Ag": 2.8522532800912716e-05,
+      "Al": 0.0005704506560182544,
+      "Cu": 0.000199657729606389,
+      "Fe": 0.0001026811180832858,
+      "Ni": 0.00017113519680547631,
+      "O": 5.704506560182543e-05,
+      "Pb": 0.00034227039361095263,
+      "Ru": 2.2818026240730174e-05,
+      "Si": 8.100399315459212e-05,
+      "Sn": 0.000399315459212778,
+      "Ti": 2.5099828864803197e-05
     },
     "resistor:0603": {
-      "Ag": 5.241090146750524e-05,
-      "Al": 0.0010482180293501047,
-      "Cu": 0.0006289308176100629,
-      "Fe": 0.00018867924528301886,
-      "Ni": 0.0004192872117400419,
-      "Pb": 0.0006289308176100629,
-      "Si": 0.00014884696016771487,
-      "Sn": 0.0008385744234800838,
-      "Ti": 4.6121593291404606e-05
+      "Ag": 5.704506560182543e-05,
+      "Al": 0.0011409013120365088,
+      "Cu": 0.000399315459212778,
+      "Fe": 0.0002053622361665716,
+      "Ni": 0.00034227039361095263,
+      "O": 0.00011409013120365086,
+      "Pb": 0.0006845407872219053,
+      "Ru": 4.563605248146035e-05,
+      "Si": 0.00016200798630918424,
+      "Sn": 0.000798630918425556,
+      "Ti": 5.0199657729606394e-05
     },
     "resistor:0805": {
-      "Ag": 0.00010482180293501048,
-      "Al": 0.0020964360587002093,
-      "Cu": 0.0012578616352201257,
-      "Fe": 0.0003773584905660377,
-      "Ni": 0.0008385744234800838,
-      "Pb": 0.0012578616352201257,
-      "Si": 0.00029769392033542974,
-      "Sn": 0.0016771488469601676,
-      "Ti": 9.224318658280921e-05
+      "Ag": 0.00011409013120365086,
+      "Al": 0.0022818026240730175,
+      "Cu": 0.000798630918425556,
+      "Fe": 0.0004107244723331432,
+      "Ni": 0.0006845407872219053,
+      "O": 0.00022818026240730173,
+      "Pb": 0.0013690815744438105,
+      "Ru": 9.12721049629207e-05,
+      "Si": 0.0003240159726183685,
+      "Sn": 0.001597261836851112,
+      "Ti": 0.00010039931545921279
     },
     "mlcc:0402": {
-      "Ag": 0.0002295430393198725,
-      "Ba": 0.0003149840595111584,
-      "Ni": 0.00015175345377258236,
-      "Pd": 0.0002295430393198725,
-      "Sn": 0.00011477151965993625,
-      "Ti": 0.00015940488841657813
+      "Ag": 0.00020532319391634981,
+      "Ba": 0.00028174904942965777,
+      "Ni": 0.00013574144486692014,
+      "O": 0.0001231939163498099,
+      "Pd": 0.00020532319391634981,
+      "Sn": 0.00010608365019011406,
+      "Ti": 0.00014258555133079846
     },
     "mlcc:0603": {
-      "Ag": 0.0008607863974495219,
-      "Ba": 0.0011811902231668439,
-      "Ni": 0.0005690754516471838,
-      "Pd": 0.0008607863974495219,
-      "Sn": 0.00043039319872476093,
-      "Ti": 0.000597768331562168
+      "Ag": 0.0007699619771863117,
+      "Ba": 0.0010565589353612166,
+      "Ni": 0.0005090304182509505,
+      "O": 0.0004619771863117871,
+      "Pd": 0.0007699619771863117,
+      "Sn": 0.00039781368821292773,
+      "Ti": 0.0005346958174904942
     },
     "mlcc:0805": {
-      "Ag": 0.0021041445270988312,
-      "Ba": 0.0028873538788522853,
-      "Ni": 0.0013910733262486716,
-      "Pd": 0.0021041445270988312,
-      "Sn": 0.0010520722635494156,
-      "Ti": 0.001461211477151966
+      "Ag": 0.0018821292775665398,
+      "Ba": 0.0025826996197718627,
+      "Ni": 0.001244296577946768,
+      "O": 0.001129277566539924,
+      "Pd": 0.0018821292775665398,
+      "Sn": 0.0009724334600760456,
+      "Ti": 0.0013070342205323193
     },
     "ic:soic8": {
       "Au": 0.0019895287958115186,
@@ -168,56 +177,60 @@
       "Sn": 0.0008900523560209423
     },
     "connector:pin_header_2x5": {
-      "Ag": 0.007941807774862867,
-      "Co": 0.06010016694490818,
-      "Cu": 0.22108275697591226,
-      "Fe": 0.2940615311233007,
-      "Ni": 0.10732172668733604,
-      "Sn": 0.20949201049367994
+      "Ag": 0.00782976722313661,
+      "Au": 0.00846461321420174,
+      "Co": 0.059252292499412176,
+      "Cu": 0.2179637902656948,
+      "Fe": 0.2899130025864096,
+      "Ni": 0.10580766517752174,
+      "Pd": 0.00423230660710087,
+      "Sn": 0.20653656242652244
     },
     "connector:usb_c": {
-      "Ag": 0.0039709038874314335,
-      "Co": 0.03005008347245409,
-      "Cu": 0.11054137848795613,
-      "Fe": 0.14703076556165035,
-      "Ni": 0.05366086334366802,
-      "Sn": 0.10474600524683997
+      "Ag": 0.003914883611568305,
+      "Au": 0.00423230660710087,
+      "Co": 0.029626146249706088,
+      "Cu": 0.1089818951328474,
+      "Fe": 0.1449565012932048,
+      "Ni": 0.05290383258876087,
+      "Pd": 0.002116153303550435,
+      "Sn": 0.10326828121326122
     }
   },
   "elements": {
     "Ag": {
-      "mass_kg": 1.5290623781298795e-05,
-      "mass_g": 0.015290623781298794,
+      "mass_kg": 1.4801723012980503e-05,
+      "mass_g": 0.014801723012980503,
       "crm": false,
       "srm": false,
-      "value_usd": 0.013617457670905029,
+      "value_usd": 0.013182054536731403,
       "usd_per_kg": 890.5756799509951,
-      "co2e_kg": 0.0021406873293818313,
+      "co2e_kg": 0.0020722412218172706,
       "gwp_kg_co2e_per_kg": 140.0
     },
     "Al": {
-      "mass_kg": 3.668763102725366e-06,
-      "mass_g": 0.003668763102725366,
+      "mass_kg": 3.993154592127781e-06,
+      "mass_g": 0.0039931545921277805,
       "crm": true,
       "srm": true,
-      "value_usd": 9.300314465408803e-06,
+      "value_usd": 1.0122646891043925e-05,
       "usd_per_kg": 2.535,
-      "co2e_kg": 2.9716981132075464e-05,
+      "co2e_kg": 3.234455219623502e-05,
       "gwp_kg_co2e_per_kg": 8.1
     },
     "Au": {
-      "mass_kg": 1.1273996509598604e-05,
-      "mass_g": 0.011273996509598604,
+      "mass_kg": 2.3970916330901215e-05,
+      "mass_g": 0.023970916330901215,
       "crm": false,
       "srm": false,
-      "value_usd": 0.864847227365343,
+      "value_usd": 1.8388492943506014,
       "usd_per_kg": 76711.68131274637,
-      "co2e_kg": 0.17700174520069809,
+      "co2e_kg": 0.3763433863951491,
       "gwp_kg_co2e_per_kg": 15700.0
     },
     "Ba": {
-      "mass_kg": 4.383528161530287e-06,
-      "mass_g": 0.004383528161530287,
+      "mass_kg": 3.921007604562737e-06,
+      "mass_g": 0.0039210076045627365,
       "crm": true,
       "srm": false,
       "value_usd": null,
@@ -226,8 +239,8 @@
       "gwp_kg_co2e_per_kg": null
     },
     "Co": {
-      "mass_kg": 9.015025041736227e-05,
-      "mass_g": 0.09015025041736227,
+      "mass_kg": 8.887843874911827e-05,
+      "mass_g": 0.08887843874911827,
       "crm": true,
       "srm": true,
       "value_usd": null,
@@ -236,58 +249,78 @@
       "gwp_kg_co2e_per_kg": null
     },
     "Cu": {
-      "mass_kg": 0.00043410462543719643,
-      "mass_g": 0.4341046254371964,
+      "mass_kg": 0.0004286225216174797,
+      "mass_g": 0.4286225216174797,
       "crm": true,
       "srm": true,
-      "value_usd": 0.004019554885449738,
+      "value_usd": 0.003968793811045399,
       "usd_per_kg": 9.259415011764858,
-      "co2e_kg": 0.001693008039205066,
+      "co2e_kg": 0.001671627834308171,
       "gwp_kg_co2e_per_kg": 3.9
     },
     "Fe": {
-      "mass_kg": 0.00047438792709754283,
-      "mass_g": 0.47438792709754285,
+      "mass_kg": 0.00046822352476029867,
+      "mass_g": 0.46822352476029866,
       "crm": false,
       "srm": false,
       "value_usd": null,
       "usd_per_kg": null,
-      "co2e_kg": 0.0007115818906463143,
+      "co2e_kg": 0.000702335287140448,
       "gwp_kg_co2e_per_kg": 1.5
     },
     "Ni": {
-      "mass_kg": 0.0001811763081494869,
-      "mass_g": 0.1811763081494869,
+      "mass_kg": 0.00017841282323070986,
+      "mass_g": 0.17841282323070987,
       "crm": true,
       "srm": true,
-      "value_usd": 0.00304376197691138,
+      "value_usd": 0.002997335430275926,
       "usd_per_kg": 16.8,
-      "co2e_kg": 0.0011776460029716649,
+      "co2e_kg": 0.001159683350999614,
       "gwp_kg_co2e_per_kg": 6.5
     },
-    "Pb": {
-      "mass_kg": 3.542987915308373e-05,
-      "mass_g": 0.03542987915308373,
+    "O": {
+      "mass_kg": 2.1137641284142994e-06,
+      "mass_g": 0.0021137641284142993,
       "crm": false,
       "srm": false,
-      "value_usd": 7.564279199183376e-05,
+      "value_usd": null,
+      "usd_per_kg": null,
+      "co2e_kg": null,
+      "gwp_kg_co2e_per_kg": null
+    },
+    "Pb": {
+      "mass_kg": 3.562451404672518e-05,
+      "mass_g": 0.03562451404672518,
+      "crm": false,
+      "srm": false,
+      "value_usd": 7.605833748975825e-05,
       "usd_per_kg": 2.135,
-      "co2e_kg": 4.251585498370047e-05,
+      "co2e_kg": 4.274941685607021e-05,
       "gwp_kg_co2e_per_kg": 1.2
     },
     "Pd": {
-      "mass_kg": 2.0402152846939782e-05,
-      "mass_g": 0.020402152846939782,
+      "mass_kg": 2.641355324239206e-05,
+      "mass_g": 0.02641355324239206,
       "crm": true,
       "srm": true,
-      "value_usd": 0.6520087789625546,
+      "value_usd": 0.8441201635354704,
       "usd_per_kg": 31957.842089216214,
-      "co2e_kg": 0.08772925724184107,
+      "co2e_kg": 0.11357827894228585,
       "gwp_kg_co2e_per_kg": 4300.0
     },
+    "Ru": {
+      "mass_kg": 1.597261836851112e-07,
+      "mass_g": 0.0001597261836851112,
+      "crm": true,
+      "srm": true,
+      "value_usd": null,
+      "usd_per_kg": null,
+      "co2e_kg": null,
+      "gwp_kg_co2e_per_kg": null
+    },
     "Si": {
-      "mass_kg": 0.000119194611830046,
-      "mass_g": 0.119194611830046,
+      "mass_kg": 0.00011924067542154114,
+      "mass_g": 0.11924067542154114,
       "crm": true,
       "srm": true,
       "value_usd": null,
@@ -296,18 +329,18 @@
       "gwp_kg_co2e_per_kg": null
     },
     "Sn": {
-      "mass_kg": 0.00032885752323953834,
-      "mass_g": 0.3288575232395383,
+      "mass_kg": 0.0003241636426876562,
+      "mass_g": 0.32416364268765624,
       "crm": false,
       "srm": false,
-      "value_usd": 0.010424783486693364,
+      "value_usd": 0.010275987473198703,
       "usd_per_kg": 31.7,
-      "co2e_kg": 0.005294606124156568,
+      "co2e_kg": 0.005219034647271265,
       "gwp_kg_co2e_per_kg": 16.1
     },
     "Ti": {
-      "mass_kg": 2.379810273650628e-06,
-      "mass_g": 0.002379810273650628,
+      "mass_kg": 2.1600143914072347e-06,
+      "mass_g": 0.0021600143914072348,
       "crm": true,
       "srm": true,
       "value_usd": null,
@@ -317,110 +350,126 @@
     }
   },
   "elements_mass_g": {
-    "Ag": 0.015290623781298794,
-    "Al": 0.003668763102725366,
-    "Au": 0.011273996509598604,
-    "Ba": 0.004383528161530287,
-    "Co": 0.09015025041736227,
-    "Cu": 0.4341046254371964,
-    "Fe": 0.47438792709754285,
-    "Ni": 0.1811763081494869,
-    "Pb": 0.03542987915308373,
-    "Pd": 0.020402152846939782,
-    "Si": 0.119194611830046,
-    "Sn": 0.3288575232395383,
-    "Ti": 0.002379810273650628
+    "Ag": 0.014801723012980503,
+    "Al": 0.0039931545921277805,
+    "Au": 0.023970916330901215,
+    "Ba": 0.0039210076045627365,
+    "Co": 0.08887843874911827,
+    "Cu": 0.4286225216174797,
+    "Fe": 0.46822352476029866,
+    "Ni": 0.17841282323070987,
+    "O": 0.0021137641284142993,
+    "Pb": 0.03562451404672518,
+    "Pd": 0.02641355324239206,
+    "Ru": 0.0001597261836851112,
+    "Si": 0.11924067542154114,
+    "Sn": 0.32416364268765624,
+    "Ti": 0.0021600143914072348
   },
   "crm": {
-    "total_crm_kg": 0.0008554600502189377,
-    "total_srm_kg": 0.0008510765220574074,
+    "total_crm_kg": 0.000851801915033024,
+    "total_srm_kg": 0.0008478809074284611,
     "elements": {
       "Ag": {
-        "mass_kg": 1.5290623781298795e-05,
+        "mass_kg": 1.4801723012980503e-05,
         "crm": false,
         "srm": false,
         "annex_II_entry": null,
         "annex_I_entry": null
       },
       "Al": {
-        "mass_kg": 3.668763102725366e-06,
+        "mass_kg": 3.993154592127781e-06,
         "crm": true,
         "srm": true,
         "annex_II_entry": "feldspar",
         "annex_I_entry": "bauxite/alumina/aluminium"
       },
       "Au": {
-        "mass_kg": 1.1273996509598604e-05,
+        "mass_kg": 2.3970916330901215e-05,
         "crm": false,
         "srm": false,
         "annex_II_entry": null,
         "annex_I_entry": null
       },
       "Ba": {
-        "mass_kg": 4.383528161530287e-06,
+        "mass_kg": 3.921007604562737e-06,
         "crm": true,
         "srm": false,
         "annex_II_entry": "baryte",
         "annex_I_entry": null
       },
       "Co": {
-        "mass_kg": 9.015025041736227e-05,
+        "mass_kg": 8.887843874911827e-05,
         "crm": true,
         "srm": true,
         "annex_II_entry": "cobalt",
         "annex_I_entry": "cobalt"
       },
       "Cu": {
-        "mass_kg": 0.00043410462543719643,
+        "mass_kg": 0.0004286225216174797,
         "crm": true,
         "srm": true,
         "annex_II_entry": "copper",
         "annex_I_entry": "copper"
       },
       "Fe": {
-        "mass_kg": 0.00047438792709754283,
+        "mass_kg": 0.00046822352476029867,
         "crm": false,
         "srm": false,
         "annex_II_entry": null,
         "annex_I_entry": null
       },
       "Ni": {
-        "mass_kg": 0.0001811763081494869,
+        "mass_kg": 0.00017841282323070986,
         "crm": true,
         "srm": true,
         "annex_II_entry": "nickel",
         "annex_I_entry": "nickel - battery grade"
       },
+      "O": {
+        "mass_kg": 2.1137641284142994e-06,
+        "crm": false,
+        "srm": false,
+        "annex_II_entry": null,
+        "annex_I_entry": null
+      },
       "Pb": {
-        "mass_kg": 3.542987915308373e-05,
+        "mass_kg": 3.562451404672518e-05,
         "crm": false,
         "srm": false,
         "annex_II_entry": null,
         "annex_I_entry": null
       },
       "Pd": {
-        "mass_kg": 2.0402152846939782e-05,
+        "mass_kg": 2.641355324239206e-05,
+        "crm": true,
+        "srm": true,
+        "annex_II_entry": "platinum group metals",
+        "annex_I_entry": "platinum group metals"
+      },
+      "Ru": {
+        "mass_kg": 1.597261836851112e-07,
         "crm": true,
         "srm": true,
         "annex_II_entry": "platinum group metals",
         "annex_I_entry": "platinum group metals"
       },
       "Si": {
-        "mass_kg": 0.000119194611830046,
+        "mass_kg": 0.00011924067542154114,
         "crm": true,
         "srm": true,
         "annex_II_entry": "silicon metal",
         "annex_I_entry": "silicon metal"
       },
       "Sn": {
-        "mass_kg": 0.00032885752323953834,
+        "mass_kg": 0.0003241636426876562,
         "crm": false,
         "srm": false,
         "annex_II_entry": null,
         "annex_I_entry": null
       },
       "Ti": {
-        "mass_kg": 2.379810273650628e-06,
+        "mass_kg": 2.1600143914072347e-06,
         "crm": true,
         "srm": true,
         "annex_II_entry": "titanium metal",
@@ -429,141 +478,161 @@
     }
   },
   "value": {
-    "total_usd": 1.5480465074543142,
+    "total_usd": 2.713479810121704,
     "elements": {
       "Ag": {
-        "mass_kg": 1.5290623781298795e-05,
+        "mass_kg": 1.4801723012980503e-05,
         "usd_per_kg": 890.5756799509951,
-        "value_usd": 0.013617457670905029
+        "value_usd": 0.013182054536731403
       },
       "Al": {
-        "mass_kg": 3.668763102725366e-06,
+        "mass_kg": 3.993154592127781e-06,
         "usd_per_kg": 2.535,
-        "value_usd": 9.300314465408803e-06
+        "value_usd": 1.0122646891043925e-05
       },
       "Au": {
-        "mass_kg": 1.1273996509598604e-05,
+        "mass_kg": 2.3970916330901215e-05,
         "usd_per_kg": 76711.68131274637,
-        "value_usd": 0.864847227365343
+        "value_usd": 1.8388492943506014
       },
       "Ba": {
-        "mass_kg": 4.383528161530287e-06,
+        "mass_kg": 3.921007604562737e-06,
         "usd_per_kg": null,
         "value_usd": null
       },
       "Co": {
-        "mass_kg": 9.015025041736227e-05,
+        "mass_kg": 8.887843874911827e-05,
         "usd_per_kg": null,
         "value_usd": null
       },
       "Cu": {
-        "mass_kg": 0.00043410462543719643,
+        "mass_kg": 0.0004286225216174797,
         "usd_per_kg": 9.259415011764858,
-        "value_usd": 0.004019554885449738
+        "value_usd": 0.003968793811045399
       },
       "Fe": {
-        "mass_kg": 0.00047438792709754283,
+        "mass_kg": 0.00046822352476029867,
         "usd_per_kg": null,
         "value_usd": null
       },
       "Ni": {
-        "mass_kg": 0.0001811763081494869,
+        "mass_kg": 0.00017841282323070986,
         "usd_per_kg": 16.8,
-        "value_usd": 0.00304376197691138
+        "value_usd": 0.002997335430275926
+      },
+      "O": {
+        "mass_kg": 2.1137641284142994e-06,
+        "usd_per_kg": null,
+        "value_usd": null
       },
       "Pb": {
-        "mass_kg": 3.542987915308373e-05,
+        "mass_kg": 3.562451404672518e-05,
         "usd_per_kg": 2.135,
-        "value_usd": 7.564279199183376e-05
+        "value_usd": 7.605833748975825e-05
       },
       "Pd": {
-        "mass_kg": 2.0402152846939782e-05,
+        "mass_kg": 2.641355324239206e-05,
         "usd_per_kg": 31957.842089216214,
-        "value_usd": 0.6520087789625546
+        "value_usd": 0.8441201635354704
+      },
+      "Ru": {
+        "mass_kg": 1.597261836851112e-07,
+        "usd_per_kg": null,
+        "value_usd": null
       },
       "Si": {
-        "mass_kg": 0.000119194611830046,
+        "mass_kg": 0.00011924067542154114,
         "usd_per_kg": null,
         "value_usd": null
       },
       "Sn": {
-        "mass_kg": 0.00032885752323953834,
+        "mass_kg": 0.0003241636426876562,
         "usd_per_kg": 31.7,
-        "value_usd": 0.010424783486693364
+        "value_usd": 0.010275987473198703
       },
       "Ti": {
-        "mass_kg": 2.379810273650628e-06,
+        "mass_kg": 2.1600143914072347e-06,
         "usd_per_kg": null,
         "value_usd": null
       }
     }
   },
   "co2": {
-    "total_co2e_kg": 0.27582076466501637,
-    "covered_mass_kg": 0.0015045917993174109,
+    "total_co2e_kg": 0.500821681648024,
+    "covered_mass_kg": 0.0015042263735212714,
     "elements": {
       "Ag": {
-        "mass_kg": 1.5290623781298795e-05,
+        "mass_kg": 1.4801723012980503e-05,
         "gwp_kg_co2e_per_kg": 140.0,
-        "co2e_kg": 0.0021406873293818313
+        "co2e_kg": 0.0020722412218172706
       },
       "Al": {
-        "mass_kg": 3.668763102725366e-06,
+        "mass_kg": 3.993154592127781e-06,
         "gwp_kg_co2e_per_kg": 8.1,
-        "co2e_kg": 2.9716981132075464e-05
+        "co2e_kg": 3.234455219623502e-05
       },
       "Au": {
-        "mass_kg": 1.1273996509598604e-05,
+        "mass_kg": 2.3970916330901215e-05,
         "gwp_kg_co2e_per_kg": 15700.0,
-        "co2e_kg": 0.17700174520069809
+        "co2e_kg": 0.3763433863951491
       },
       "Ba": {
-        "mass_kg": 4.383528161530287e-06,
+        "mass_kg": 3.921007604562737e-06,
         "gwp_kg_co2e_per_kg": null,
         "co2e_kg": null
       },
       "Co": {
-        "mass_kg": 9.015025041736227e-05,
+        "mass_kg": 8.887843874911827e-05,
         "gwp_kg_co2e_per_kg": null,
         "co2e_kg": null
       },
       "Cu": {
-        "mass_kg": 0.00043410462543719643,
+        "mass_kg": 0.0004286225216174797,
         "gwp_kg_co2e_per_kg": 3.9,
-        "co2e_kg": 0.001693008039205066
+        "co2e_kg": 0.001671627834308171
       },
       "Fe": {
-        "mass_kg": 0.00047438792709754283,
+        "mass_kg": 0.00046822352476029867,
         "gwp_kg_co2e_per_kg": 1.5,
-        "co2e_kg": 0.0007115818906463143
+        "co2e_kg": 0.000702335287140448
       },
       "Ni": {
-        "mass_kg": 0.0001811763081494869,
+        "mass_kg": 0.00017841282323070986,
         "gwp_kg_co2e_per_kg": 6.5,
-        "co2e_kg": 0.0011776460029716649
+        "co2e_kg": 0.001159683350999614
+      },
+      "O": {
+        "mass_kg": 2.1137641284142994e-06,
+        "gwp_kg_co2e_per_kg": null,
+        "co2e_kg": null
       },
       "Pb": {
-        "mass_kg": 3.542987915308373e-05,
+        "mass_kg": 3.562451404672518e-05,
         "gwp_kg_co2e_per_kg": 1.2,
-        "co2e_kg": 4.251585498370047e-05
+        "co2e_kg": 4.274941685607021e-05
       },
       "Pd": {
-        "mass_kg": 2.0402152846939782e-05,
+        "mass_kg": 2.641355324239206e-05,
         "gwp_kg_co2e_per_kg": 4300.0,
-        "co2e_kg": 0.08772925724184107
+        "co2e_kg": 0.11357827894228585
+      },
+      "Ru": {
+        "mass_kg": 1.597261836851112e-07,
+        "gwp_kg_co2e_per_kg": null,
+        "co2e_kg": null
       },
       "Si": {
-        "mass_kg": 0.000119194611830046,
+        "mass_kg": 0.00011924067542154114,
         "gwp_kg_co2e_per_kg": null,
         "co2e_kg": null
       },
       "Sn": {
-        "mass_kg": 0.00032885752323953834,
+        "mass_kg": 0.0003241636426876562,
         "gwp_kg_co2e_per_kg": 16.1,
-        "co2e_kg": 0.005294606124156568
+        "co2e_kg": 0.005219034647271265
       },
       "Ti": {
-        "mass_kg": 2.379810273650628e-06,
+        "mass_kg": 2.1600143914072347e-06,
         "gwp_kg_co2e_per_kg": null,
         "co2e_kg": null
       }
@@ -571,9 +640,1210 @@
   },
   "totals": {
     "mass_g": 1.7207,
-    "crm_g": 0.8554600502189377,
-    "srm_g": 0.8510765220574074,
-    "value_usd": 1.5480465074543142,
-    "co2e_kg": 0.27582076466501637
-  }
+    "crm_g": 0.8518019150330239,
+    "srm_g": 0.8478809074284611,
+    "value_usd": 2.713479810121704,
+    "co2e_kg": 0.500821681648024
+  },
+  "composition_rows": [
+    {
+      "component": "aluminium_electrolytic",
+      "element": "Al",
+      "wt_pct": 60.0,
+      "spec": "interior",
+      "source": "etched Al foil anode/cathode",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "aluminium_electrolytic",
+      "element": "C",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "electrolyte solvent / paper spacer",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "aluminium_electrolytic",
+      "element": "Mn",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "electrolyte additives",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "aluminium_electrolytic",
+      "element": "O",
+      "wt_pct": 20.0,
+      "spec": "bulk",
+      "source": "alumina dielectric + electrolyte oxides",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "medium"
+    },
+    {
+      "component": "aluminium_electrolytic",
+      "element": "Sn",
+      "wt_pct": 5.0,
+      "spec": "surface",
+      "source": "Sn-plated leads",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "aluminium_film_capacitor",
+      "element": "Al",
+      "wt_pct": 100.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "aluminium_film_capacitor",
+      "element": "C",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "polymer film dielectric",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "aluminium_film_capacitor",
+      "element": "O",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "oxide dielectric",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "medium"
+    },
+    {
+      "component": "coil",
+      "element": "C",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "bobbin/epoxy",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "coil",
+      "element": "Cu",
+      "wt_pct": 90.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "coil",
+      "element": "Fe",
+      "wt_pct": 46.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "coil",
+      "element": "Mn",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "ferrite",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "coil",
+      "element": "Ni",
+      "wt_pct": 5.899999999999999,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "coil",
+      "element": "O",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "ferrite oxides",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "coil",
+      "element": "Sn",
+      "wt_pct": 7.3,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "coil",
+      "element": "Zn",
+      "wt_pct": 6.2,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Ag",
+      "wt_pct": 2.3,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Ag",
+      "wt_pct": 1.4,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Au",
+      "wt_pct": 2.0,
+      "spec": "surface",
+      "source": "Au flash on contact area",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "connector",
+      "element": "Co",
+      "wt_pct": 14.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Cu",
+      "wt_pct": 100.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Cu",
+      "wt_pct": 3.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Fe",
+      "wt_pct": 42.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Fe",
+      "wt_pct": 95.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Ni",
+      "wt_pct": 25.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Pd",
+      "wt_pct": 1.0,
+      "spec": "surface",
+      "source": "Pd-alloy hard gold plating",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "connector",
+      "element": "Sn",
+      "wt_pct": 3.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Sn",
+      "wt_pct": 44.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Sn",
+      "wt_pct": 65.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Sn",
+      "wt_pct": 78.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "connector",
+      "element": "Sn",
+      "wt_pct": 54.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "diode",
+      "element": "Au",
+      "wt_pct": 5.0,
+      "spec": "surface",
+      "source": "Au die attach / bonds",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "diode",
+      "element": "Cu",
+      "wt_pct": 15.0,
+      "spec": "interior",
+      "source": "Cu leadframe/clip",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "diode",
+      "element": "O",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "epoxy mold + oxides",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "diode",
+      "element": "Si",
+      "wt_pct": 60.0,
+      "spec": "interior",
+      "source": "silicon die",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "high"
+    },
+    {
+      "component": "diode",
+      "element": "Sn",
+      "wt_pct": 15.0,
+      "spec": "surface",
+      "source": "Sn plating",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "ic",
+      "element": "Au",
+      "wt_pct": 11.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Au",
+      "wt_pct": 8.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Cu",
+      "wt_pct": 81.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Cu",
+      "wt_pct": 88.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Fe",
+      "wt_pct": 51.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Fe",
+      "wt_pct": 4.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Ni",
+      "wt_pct": 14.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Pb",
+      "wt_pct": 28.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Pd",
+      "wt_pct": 19.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Pd",
+      "wt_pct": 10.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Si",
+      "wt_pct": 100.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Sn",
+      "wt_pct": 14.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "ic",
+      "element": "Sn",
+      "wt_pct": 3.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ag",
+      "wt_pct": 30.0,
+      "spec": "bulk",
+      "source": "datasheet X7R",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 46.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 35.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 47.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 45.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 31.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ba",
+      "wt_pct": 43.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 9.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 32.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 17.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 22.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 16.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ni",
+      "wt_pct": 23.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "O",
+      "wt_pct": 18.0,
+      "spec": "bulk",
+      "source": "BaTiO3 dielectric stoichiometry",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "mlcc",
+      "element": "Pd",
+      "wt_pct": 30.0,
+      "spec": "bulk",
+      "source": "datasheet X7R",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Sn",
+      "wt_pct": 15.0,
+      "spec": "bulk",
+      "source": "datasheet X7R",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Sn",
+      "wt_pct": 16.0,
+      "spec": "surface",
+      "source": "IPC-1752-style typical material declaration for Sn plating",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 30.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 16.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 21.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 19.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 21.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "mlcc",
+      "element": "Ti",
+      "wt_pct": 18.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "oscillator",
+      "element": "Ag",
+      "wt_pct": 3.0,
+      "spec": "surface",
+      "source": "Ag electrode pads",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "oscillator",
+      "element": "Au",
+      "wt_pct": 1.0,
+      "spec": "surface",
+      "source": "Au flash on pads",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "oscillator",
+      "element": "Co",
+      "wt_pct": 6.0,
+      "spec": "surface",
+      "source": "Kovar lid/can (Fe-Ni-Co alloy, ~17 wt% Co) - explains Co in SEM-EDX of oscillators",
+      "url": "https://www.azom.com/article.aspx?ArticleID=6753",
+      "year": 2024.0,
+      "method": "alloy specification",
+      "confidence": "high"
+    },
+    {
+      "component": "oscillator",
+      "element": "Fe",
+      "wt_pct": 15.0,
+      "spec": "surface",
+      "source": "Kovar (Fe-29Ni-17Co) lid/can, ASM Handbook alloy composition",
+      "url": "https://www.azom.com/article.aspx?ArticleID=6753",
+      "year": 2024.0,
+      "method": "alloy specification",
+      "confidence": "high"
+    },
+    {
+      "component": "oscillator",
+      "element": "Ni",
+      "wt_pct": 8.0,
+      "spec": "surface",
+      "source": "Kovar lid/can",
+      "url": "https://www.azom.com/article.aspx?ArticleID=6753",
+      "year": 2024.0,
+      "method": "alloy specification",
+      "confidence": "high"
+    },
+    {
+      "component": "oscillator",
+      "element": "O",
+      "wt_pct": 20.0,
+      "spec": "interior",
+      "source": "quartz (SiO2) resonator",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "oscillator",
+      "element": "Si",
+      "wt_pct": 40.0,
+      "spec": "interior",
+      "source": "quartz (SiO2) resonator",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "resistor",
+      "element": "Ag",
+      "wt_pct": 2.5,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Al",
+      "wt_pct": 50.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Cu",
+      "wt_pct": 30.0,
+      "spec": "bulk",
+      "source": "datasheet",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Cu",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "Cu conductive traces/termination",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "resistor",
+      "element": "Fe",
+      "wt_pct": 9.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Ni",
+      "wt_pct": 20.0,
+      "spec": "bulk",
+      "source": "datasheet",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Ni",
+      "wt_pct": 10.0,
+      "spec": "bulk",
+      "source": "Ni barrier layer under plating",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "resistor",
+      "element": "O",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "oxide phases (Al2O3, RuO2)",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "medium"
+    },
+    {
+      "component": "resistor",
+      "element": "Pb",
+      "wt_pct": 30.0,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Ru",
+      "wt_pct": 2.0,
+      "spec": "bulk",
+      "source": "RuO2 thick-film resistive element",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "resistor",
+      "element": "Si",
+      "wt_pct": 7.1,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Sn",
+      "wt_pct": 40.0,
+      "spec": "bulk",
+      "source": "datasheet SAC305 terminations",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "resistor",
+      "element": "Sn",
+      "wt_pct": 30.0,
+      "spec": "surface",
+      "source": "Sn plating on terminations",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "resistor",
+      "element": "Ti",
+      "wt_pct": 2.2,
+      "spec": "surface",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "shielded",
+      "element": "C",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "epoxy/board",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "shielded",
+      "element": "Cu",
+      "wt_pct": 20.0,
+      "spec": "interior",
+      "source": "internal PCB traces/pins",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "shielded",
+      "element": "Fe",
+      "wt_pct": 50.0,
+      "spec": "surface",
+      "source": "steel shield can",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "shielded",
+      "element": "Ni",
+      "wt_pct": 10.0,
+      "spec": "surface",
+      "source": "Ni plating on shield",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "shielded",
+      "element": "Sn",
+      "wt_pct": 15.0,
+      "spec": "surface",
+      "source": "Sn solder/plating",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "tantalum_capacitor",
+      "element": "Ag",
+      "wt_pct": 10.0,
+      "spec": "surface",
+      "source": "Ag paint cathode contact",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "tantalum_capacitor",
+      "element": "C",
+      "wt_pct": 5.0,
+      "spec": "bulk",
+      "source": "graphite counter-electrode",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "LCA database",
+      "confidence": "low"
+    },
+    {
+      "component": "tantalum_capacitor",
+      "element": "Mn",
+      "wt_pct": 29.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "tantalum_capacitor",
+      "element": "O",
+      "wt_pct": 30.0,
+      "spec": "bulk",
+      "source": "oxide layers",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "tantalum_capacitor",
+      "element": "Ta",
+      "wt_pct": 37.0,
+      "spec": "interior",
+      "source": "SEM-EDX",
+      "url": NaN,
+      "year": NaN,
+      "method": NaN,
+      "confidence": NaN
+    },
+    {
+      "component": "varistor",
+      "element": "Bi",
+      "wt_pct": 8.0,
+      "spec": "bulk",
+      "source": "Bi2O3 additive (grain boundary)",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "varistor",
+      "element": "Co",
+      "wt_pct": 6.0,
+      "spec": "bulk",
+      "source": "CoO additive (Co in SEM-EDX of ZnO varistors)",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "medium"
+    },
+    {
+      "component": "varistor",
+      "element": "Mn",
+      "wt_pct": 4.0,
+      "spec": "bulk",
+      "source": "MnO additive",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "varistor",
+      "element": "O",
+      "wt_pct": 20.0,
+      "spec": "interior",
+      "source": "ZnO stoichiometry",
+      "url": "https://ecoinvent.org",
+      "year": 2024.0,
+      "method": "stoichiometry",
+      "confidence": "high"
+    },
+    {
+      "component": "varistor",
+      "element": "Sb",
+      "wt_pct": 2.0,
+      "spec": "bulk",
+      "source": "Sb2O3 additive",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "low"
+    },
+    {
+      "component": "varistor",
+      "element": "Zn",
+      "wt_pct": 60.0,
+      "spec": "interior",
+      "source": "ZnO varistor ceramic",
+      "url": "https://www.ipc.org",
+      "year": 2024.0,
+      "method": "material declaration",
+      "confidence": "high"
+    }
+  ]
 }

@@ -155,6 +155,7 @@ def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_
     variants = pipeline.load_variants(variants_path)
     class_map = load_class_map()
     results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map, normalize=normalize)
+    results["composition_rows"] = comp_data.get("rows", [])
     annotated, _ = draw_predictions(frame, preds, class_colors, f"{'SAHI' if use_sahi else 'YOLO'} ({len(preds)} detections)")
     panel = render_materials_panel(results)
     save_outputs(results, annotated, panel, out_dir)
@@ -220,6 +221,7 @@ def run_live(model_path, camera_index, components_xlsx, out_dir="output/live", c
             preds = sahi_predict(frame, detection_model, slice_h, slice_w, overlap_h, overlap_w)
             sahi_time = time.perf_counter() - t0
             results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map, normalize=normalize)
+            results["composition_rows"] = comp_data.get("rows", [])
             annotated, _ = draw_predictions(frame, preds, class_colors, f"SAHI ({sahi_time:.2f}s)")
             panel = render_materials_panel(results)
             save_outputs(results, annotated, panel, out_dir)

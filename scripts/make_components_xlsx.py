@@ -28,12 +28,21 @@ LITERATURE = pd.DataFrame([
 
 def main(out_path):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    source = os.path.join(os.path.dirname(out_path), "Element_analysis_PCB-components.xlsx")
+    data_dir = os.path.dirname(out_path)
+    source = os.path.join(data_dir, "Element_analysis_PCB-components.xlsx")
     experimental = clean_sem_edx(source)
+    lit_csv = os.path.join(data_dir, "literature_composition.csv")
+    literature = LITERATURE
+    if os.path.exists(lit_csv):
+        extra = pd.read_csv(lit_csv)
+        for col in ["url", "year", "method", "confidence"]:
+            if col not in LITERATURE.columns:
+                LITERATURE[col] = ""
+        literature = pd.concat([LITERATURE, extra], ignore_index=True)
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
-        LITERATURE.to_excel(writer, sheet_name="literature", index=False)
+        literature.to_excel(writer, sheet_name="literature", index=False)
         experimental.to_excel(writer, sheet_name="experimental", index=False)
-    print(f"wrote {out_path} ({len(experimental)} SEM-EDX rows in experimental sheet)")
+    print(f"wrote {out_path} ({len(literature)} literature rows, {len(experimental)} SEM-EDX rows in experimental sheet)")
 
 
 if __name__ == "__main__":

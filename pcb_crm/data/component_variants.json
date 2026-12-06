@@ -22,5 +22,9 @@
   "tantalum_capacitor": {"typical_mass_g": 0.08},
   "coil": {"typical_mass_g": 0.05},
   "oscillator": {"typical_mass_g": 0.02},
-  "aluminium_film_capacitor": {"typical_mass_g": 0.5}
+  "aluminium_film_capacitor": {"typical_mass_g": 0.5},
+  "aluminium_electrolytic": {"typical_mass_g": 1.2},
+  "diode": {"typical_mass_g": 0.01},
+  "varistor": {"typical_mass_g": 0.05},
+  "shielded": {"typical_mass_g": 0.3}
 }

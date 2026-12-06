@@ -57,6 +57,20 @@ python -m pcb_crm.live --model best_1280.pt --image pcb.jpg --out output/live --
 
 Model class names are mapped to pipeline component labels via `pcb_crm/data/class_map.json` (MLCC→`mlcc`, Resistor→`resistor`, IC/MOSFET/Transistor→`ic`, ...). Masses: if a component has size variants, the bbox picks the variant (weighed mass); otherwise the typical datasheet-average `typical_mass_g` from `component_variants.json` is used until scale weights are available.
 
+## Box → semantic segmentation (SAM/SAM2)
+
+`pcb_crm/segment.py` converts hand-drawn bounding-box annotations into semantic segmentation masks using box-prompted SAM2 (or original SAM), following the SAMIC approach for IC/PCB imagery (IEEE 10902875).
+
+```bash
+pip install git+https://github.com/facebookresearch/sam2.git   # or: pip install segment-anything
+python -m pcb_crm.segment --images pcb_images/ --boxes annotations.json --out output/seg \
+  --checkpoint sam2_hiera_tiny.pt --model-cfg sam2_hiera_tiny.yaml --model-type sam2
+# annotations.json: [{"image": "pcb1.jpg", "class_name": "Ceramic Capacitor", "bbox": [x1,y1,x2,y2]}, ...]
+# outputs: labels/*.txt (YOLO-seg polygons), masks/*.png (color-indexed per class), classes.txt, summary.json
+```
+
+Class names are mapped through `class_map.json` like the live app. Masks can later refine size-variant picking (mask area vs bbox).
+
 ## Tests
 
 ```bash

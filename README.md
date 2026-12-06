@@ -81,7 +81,9 @@ python scripts/web_images.py approve --out data/web_images                    # 
 python scripts/web_images.py export --out data/web_images                     # classes.txt for approved images
 ```
 
-Approved images land in `data/web_images/approved/<class>/`. Run your YOLOv26/SAHI detector (or `pcb_crm.segment` with SAM box prompts) on `approved/` to generate boxes/masks, then merge with your hand annotations. Keyword queries per class are in `SEARCH_QUERIES` at the top of the script; backends: DuckDuckGo (default) or Wikimedia Commons (`--backend commons`). Respect robots.txt/licenses of the source sites.
+Approved images land in `data/web_images/approved/<class>/`. Run your YOLOv26/SAHI detector (or `pcb_crm.segment` with SAM box prompts) on `approved/` to generate boxes/masks, then merge with your hand annotations.
+
+Search precision & licensing: queries in `SEARCH_QUERIES` are site-restricted (digikey/mouser/octopart/commons) with exclusion terms (`-boxing`, `-map`, ...) to avoid junk. By default only **openly licensed** images are kept (CC0, PDM, CC-BY, CC-BY-SA via Openverse and Wikimedia Commons); the license and source page are recorded per image in `manifest.csv`. Bing/DuckDuckGo are only used as fallback, and their unlicensed results are skipped unless you pass `--allow-unlicensed`. Backends: `--backend auto` (openverse → commons → bing → duckduckgo), or force one with e.g. `--backend commons`.
 
 ## Tests
 

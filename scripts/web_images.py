@@ -62,31 +62,59 @@ ALLOWED_LICENSES = {"cc0", "pdm", "cc by", "cc by-sa", "cc by 2.0", "cc by 3.0",
 FIELDS = ["class_label", "query", "image_url", "local_path", "sha1", "license", "source_page", "status", "notes"]
 
 
-USER_AGENTS = [
+BROWSER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
     "Mozilla/5.0 (X11; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0",
 ]
+WIKI_UA = "pcb-crm-research/1.0 (https://github.com/L-Voorhoeve/PCB_element_analysis; noc@wikimedia.org contact required by robot policy)"
+MIN_REQUEST_INTERVAL = 1.2
+_last_request = [0.0]
 
 
-def _fetch(url, timeout=25, retries=3):
+def _rate_limit():
+    import time
+    now = time.time()
+    wait = MIN_REQUEST_INTERVAL - (now - _last_request[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last_request[0] = time.time()
+
+
+def _fetch(url, timeout=25, retries=4, wiki=False):
     import time
     last = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENTS[attempt % len(USER_AGENTS)], "Accept": "*/*"})
+            _rate_limit()
+            ua = WIKI_UA if wiki else BROWSER_AGENTS[attempt % len(BROWSER_AGENTS)]
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429:
+                retry_after = e.headers.get("Retry-After")
+                time.sleep(float(retry_after) if retry_after else 5.0 * (attempt + 1))
+            else:
+                time.sleep(1.5 * (attempt + 1))
         except Exception as e:
             last = e
             time.sleep(1.5 * (attempt + 1))
     raise last
 
 
+def query_for_backend(backend, q):
+    if backend in ("openverse", "commons"):
+        tokens = [t for t in q.split() if not t.lower().startswith("site:") and not t.startswith("-")]
+        return " ".join(tokens).replace('"', "")
+    return q
+
+
 def search_openverse(query, limit=10):
     api = (f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(query)}&page_size={limit}"
            "&license=cc0,pdm,by,by-sa")
-    data = json.loads(_fetch(api))
+    data = json.loads(_fetch(api, wiki=True))
     out = []
     for r in data.get("results", []):
         if r.get("url") and r.get("width", 0) >= 300 and r.get("height", 0) >= 300:
@@ -98,7 +126,7 @@ def search_commons(query, limit=10):
     api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
            f"&gsrsearch={urllib.parse.quote(query)}&gsrnamespace=6&gsrlimit={limit}"
            "&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800")
-    data = json.loads(_fetch(api))
+    data = json.loads(_fetch(api, wiki=True))
     out = []
     for page in (data.get("query", {}).get("pages", {}) or {}).values():
         for ii in page.get("imageinfo", []):
@@ -154,7 +182,7 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlic
             urls = []
             for b in backend_order:
                 try:
-                    urls = BACKENDS[b](q, limit_per_query)
+                    urls = BACKENDS[b](query_for_backend(b, q), limit_per_query)
                     if urls:
                         print(f"[ok] {b}: {len(urls)} results for {q!r}")
                         break

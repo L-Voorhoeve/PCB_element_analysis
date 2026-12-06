@@ -83,6 +83,9 @@ def _rate_limit():
 
 def _fetch(url, timeout=25, retries=4, wiki=False):
     import time
+    host = urllib.parse.urlparse(url).netloc
+    if any(h in host for h in ("wikimedia.org", "wikipedia.org", "openverse.org")):
+        wiki = True
     last = None
     for attempt in range(retries):
         try:
@@ -102,6 +105,10 @@ def _fetch(url, timeout=25, retries=4, wiki=False):
             last = e
             time.sleep(1.5 * (attempt + 1))
     raise last
+
+
+def _fetch_image(url):
+    return _fetch(url, timeout=10, retries=2)
 
 
 def query_for_backend(backend, q):
@@ -184,25 +191,29 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlic
                 try:
                     urls = BACKENDS[b](query_for_backend(b, q), limit_per_query)
                     if urls:
-                        print(f"[ok] {b}: {len(urls)} results for {q!r}")
+                        print(f"[ok] {b}: {len(urls)} results for {q!r}", flush=True)
                         break
                 except Exception as e:
-                    print(f"[warn] {b} failed for {q!r}: {e}")
+                    print(f"[warn] {b} failed for {q!r}: {e}", flush=True)
             if not urls:
-                print(f"[warn] all backends failed for {q!r}")
+                print(f"[warn] all backends failed for {q!r}", flush=True)
                 continue
             for item in urls:
                 u = item["url"]
                 lic = (item.get("license") or "").lower()
                 if lic and lic not in ALLOWED_LICENSES:
+                    print(f"skip (license {lic!r}): {u[:80]}", flush=True)
                     continue
-                if not lic and not allow_unlicensed:
+                if not lic and not allow_unlicensed and "wikimedia" not in u:
+                    print(f"skip (unknown license): {u[:80]}", flush=True)
                     continue
                 try:
-                    blob = _fetch(u)
-                except Exception:
+                    blob = _fetch_image(u)
+                except Exception as e:
+                    print(f"download failed ({type(e).__name__}): {u[:80]}", flush=True)
                     continue
-                if len(blob) < 5000:
+                if len(blob) < 3000:
+                    print(f"skip (too small): {u[:80]}", flush=True)
                     continue
                 sha = hashlib.sha1(blob).hexdigest()
                 if sha in known:
@@ -217,7 +228,7 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlic
                 rows.append({"class_label": label, "query": q, "image_url": u, "local_path": path, "sha1": sha,
                              "license": lic or "unknown", "source_page": item.get("source_page", ""),
                              "status": "pending", "notes": ""})
-                print(f"saved {label} [{lic or 'unknown'}]: {path}")
+                print(f"saved {label} [{lic or 'unknown'}]: {path}", flush=True)
     with open(manifest_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -232,7 +243,7 @@ def approve(out_dir, class_map_path=None):
         rows = list(csv.DictReader(f))
     cmap = load_class_map(class_map_path)
     pending = [r for r in rows if r["status"] == "pending"]
-    print(f"{len(pending)} pending images. Keys: y=approve n=reject s=skip q=quit")
+    print(f"{len(pending)} pending images. Keys: y=approve n=reject s=skip q=quit", flush=True)
     approved_dir = os.path.join(out_dir, "approved")
     os.makedirs(approved_dir, exist_ok=True)
     for r in pending:
@@ -308,7 +319,7 @@ def main(argv=None):
             keep = set(args.classes.split(","))
             qs = {k: v for k, v in SEARCH_QUERIES.items() if k in keep}
         rows = fetch(args.out, queries=qs, limit_per_query=args.limit, backend=args.backend, allow_unlicensed=args.allow_unlicensed)
-        print(f"manifest: {len(rows)} images")
+        print(f"manifest: {len(rows)} images", flush=True)
     elif args.command == "approve":
         approve(args.out)
     else:

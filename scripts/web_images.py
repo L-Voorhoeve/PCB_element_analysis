@@ -114,13 +114,13 @@ def _fetch_image(url):
 def query_for_backend(backend, q):
     if backend in ("openverse", "commons"):
         tokens = [t for t in q.split() if not t.lower().startswith("site:") and not t.startswith("-")]
-        return " ".join(tokens).replace('"', "")
+        return " ".join(tokens)
     return q
 
 
-def search_openverse(query, limit=10):
+def search_openverse(query, limit=10, page=1):
     api = (f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(query)}&page_size={limit}"
-           "&license=cc0,pdm,by,by-sa")
+           f"&page={page}&license=cc0,pdm,by,by-sa")
     data = json.loads(_fetch(api, wiki=True))
     out = []
     for r in data.get("results", []):
@@ -129,9 +129,10 @@ def search_openverse(query, limit=10):
     return out
 
 
-def search_commons(query, limit=10):
+def search_commons(query, limit=10, page=1):
     api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-           f"&gsrsearch={urllib.parse.quote(query)}&gsrnamespace=6&gsrlimit={limit}"
+           f"&gsrsearch={urllib.parse.quote(query + ' filetype:bitmap')}&gsrnamespace=6&gsrlimit={limit}"
+           f"&gsroffset={(page - 1) * limit}"
            "&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800")
     data = json.loads(_fetch(api, wiki=True))
     out = []
@@ -144,16 +145,17 @@ def search_commons(query, limit=10):
     return out
 
 
-def _plain(urls, limit):
-    return [{"url": u, "license": "unknown", "source_page": ""} for u in urls[:limit]]
+def _plain(urls, limit, page=1):
+    start = (page - 1) * limit
+    return [{"url": u, "license": "unknown", "source_page": ""} for u in urls[start:start + limit]]
 
 
-def search_bing(query, limit=10):
+def search_bing(query, limit=10, page=1):
     html = _fetch("https://www.bing.com/images/search?q=" + urllib.parse.quote(query)).decode("utf-8", "ignore")
-    return _plain(re.findall(r'murl&quot;:&quot;(https?://[^&]+)', html), limit)
+    return _plain(re.findall(r'murl&quot;:&quot;(https?://[^&]+)', html), limit, page)
 
 
-def search_duckduckgo(query, limit=10):
+def search_duckduckgo(query, limit=10, page=1):
     html = _fetch("https://duckduckgo.com/?q=" + urllib.parse.quote(query + " images")).decode("utf-8", "ignore")
     m = re.search(r'vqd="([\d-]+)"', html)
     if not m:
@@ -161,7 +163,7 @@ def search_duckduckgo(query, limit=10):
     vqd = m.group(1)
     api = f"https://duckduckgo.com/i.js?l=us-en&o=json&q={urllib.parse.quote(query)}&vqd={vqd}"
     data = json.loads(_fetch(api))
-    return _plain([r["image"] for r in data.get("results", []) if r.get("image")], limit)
+    return _plain([r["image"] for r in data.get("results", []) if r.get("image")], limit, page)
 
 
 BACKENDS = {
@@ -172,7 +174,7 @@ BACKENDS = {
 }
 
 
-def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlicensed=False, min_side=300, max_aspect=4.0):
+def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlicensed=False, min_side=300, max_aspect=4.0, page=1):
     os.makedirs(out_dir, exist_ok=True)
     manifest_path = os.path.join(out_dir, "manifest.csv")
     rows = []
@@ -189,7 +191,7 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlic
             urls = []
             for b in backend_order:
                 try:
-                    urls = BACKENDS[b](query_for_backend(b, q), limit_per_query)
+                    urls = BACKENDS[b](query_for_backend(b, q), limit_per_query, page)
                     if urls:
                         print(f"[ok] {b}: {len(urls)} results for {q!r}", flush=True)
                         break
@@ -307,6 +309,7 @@ def main(argv=None):
     p.add_argument("--limit", type=int, default=10, help="max images per query")
     p.add_argument("--backend", default="auto", choices=["auto", "openverse", "commons", "bing", "duckduckgo"], help="auto = try openverse, commons, bing, duckduckgo in order until one works")
     p.add_argument("--allow-unlicensed", action="store_true", help="also keep images with unknown license from bing/duckduckgo (default: only CC0/PDM/CC-BY/CC-BY-SA from openverse/commons)")
+    p.add_argument("--page", type=int, default=1, help="result page per query (increase on re-runs to fetch NEW images; dedup skips repeats)")
     p.add_argument("--classes", default=None, help="comma-separated class labels to fetch (default: all)")
     a = sub.add_parser("approve", help="interactive approval of pending images")
     a.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "web_images"))
@@ -318,7 +321,7 @@ def main(argv=None):
         if getattr(args, "classes", None):
             keep = set(args.classes.split(","))
             qs = {k: v for k, v in SEARCH_QUERIES.items() if k in keep}
-        rows = fetch(args.out, queries=qs, limit_per_query=args.limit, backend=args.backend, allow_unlicensed=args.allow_unlicensed)
+        rows = fetch(args.out, queries=qs, limit_per_query=args.limit, backend=args.backend, allow_unlicensed=args.allow_unlicensed, page=args.page)
         print(f"manifest: {len(rows)} images", flush=True)
     elif args.command == "approve":
         approve(args.out)

@@ -13,21 +13,53 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from pcb_crm.live import load_class_map
 
 SEARCH_QUERIES = {
-    "mlcc": ["SMD ceramic capacitor 0603 MLCC product photo", "MLCC chip capacitor Murata product image", "0402 ceramic capacitor SMD datasheet image"],
-    "resistor": ["SMD chip resistor 0603 product photo", "chip resistor 0805 datasheet image"],
-    "ic": ["SOIC-8 IC package top view photo", "QFP-32 IC package image", "QFN16 package photo"],
-    "oscillator": ["SMD crystal oscillator 3225 top view", "quartz crystal oscillator HC-49 SMD photo"],
-    "aluminium_film_capacitor": ["film capacitor MKT product photo", "through hole film capacitor image"],
-    "aluminium_electrolytic": ["aluminium electrolytic capacitor radial product photo"],
-    "tantalum_capacitor": ["SMD tantalum capacitor product image"],
-    "coil": ["SMD inductor 0805 product photo", "power inductor SMD image"],
-    "diode": ["SMD diode SOD-123 package photo", "SMD diode marking top view"],
-    "varistor": ["SMD varistor product photo", "ZnO varistor disc image"],
-    "shielded": ["shielded SMD inductor metal can photo"],
-    "connector": ["pin header 2.54mm product photo", "USB-C connector SMD top view"],
+    "mlcc": [
+        '"MLCC" OR "ceramic capacitor" 0603 SMD site:digikey.com OR site:mouser.com OR site:octopart.com -boxing -sport',
+        '"GRM" OR "C0G" ceramic chip capacitor 0603 product photo -boxing',
+        'site:commons.wikimedia.org "ceramic capacitor" SMD chip',
+    ],
+    "resistor": [
+        '"chip resistor" 0603 SMD " thick film" product photo site:digikey.com OR site:mouser.com -map -tablet',
+        'site:commons.wikimedia.org SMD chip resistor 0603',
+    ],
+    "ic": [
+        '"SOIC-8" package top view integrated circuit photo site:digikey.com OR site:commons.wikimedia.org',
+        '"QFP-32" OR "QFN-16" IC package photo site:octopart.com OR site:commons.wikimedia.org',
+    ],
+    "oscillator": [
+        '"crystal oscillator" 3225 SMD 16MHz photo site:digikey.com OR site:commons.wikimedia.org -watch',
+        'site:commons.wikimedia.org quartz crystal oscillator HC-49',
+    ],
+    "aluminium_film_capacitor": [
+        '"film capacitor" MKT MKP radial leads product photo site:mouser.com OR site:commons.wikimedia.org',
+    ],
+    "aluminium_electrolytic": [
+        '"aluminium electrolytic capacitor" radial 105C product photo site:digikey.com OR site:commons.wikimedia.org',
+    ],
+    "tantalum_capacitor": [
+        '"tantalum capacitor" SMD case product photo site:mouser.com OR site:commons.wikimedia.org',
+    ],
+    "coil": [
+        '"SMD inductor" 0805 OR 1206 shielded product photo site:digikey.com OR site:commons.wikimedia.org',
+    ],
+    "diode": [
+        '"SOD-123" OR "SOD-323" SMD diode package photo site:commons.wikimedia.org OR site:digikey.com',
+    ],
+    "varistor": [
+        '"metal oxide varistor" MOV disc product photo site:commons.wikimedia.org OR site:digikey.com',
+    ],
+    "shielded": [
+        '"shielded inductor" metal can SMD photo site:mouser.com OR site:commons.wikimedia.org',
+    ],
+    "connector": [
+        '"pin header" 2.54mm 2x05 male product photo site:digikey.com OR site:commons.wikimedia.org',
+        '"USB-C" receptacle SMD top view photo site:commons.wikimedia.org OR site:mouser.com',
+    ],
 }
 
-FIELDS = ["class_label", "query", "image_url", "local_path", "sha1", "status", "notes"]
+ALLOWED_LICENSES = {"cc0", "pdm", "cc by", "cc by-sa", "cc by 2.0", "cc by 3.0", "cc by 4.0", "cc by-sa 2.0", "cc by-sa 3.0", "cc by-sa 4.0", "public domain", "cc0 1.0"}
+
+FIELDS = ["class_label", "query", "image_url", "local_path", "sha1", "license", "source_page", "status", "notes"]
 
 
 USER_AGENTS = [
@@ -52,27 +84,38 @@ def _fetch(url, timeout=25, retries=3):
 
 
 def search_openverse(query, limit=10):
-    api = f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(query)}&page_size={limit}&license_type=all"
+    api = (f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(query)}&page_size={limit}"
+           "&license=cc0,pdm,by,by-sa")
     data = json.loads(_fetch(api))
-    return [r["url"] for r in data.get("results", []) if r.get("url") and r.get("width", 0) >= 200]
+    out = []
+    for r in data.get("results", []):
+        if r.get("url") and r.get("width", 0) >= 300 and r.get("height", 0) >= 300:
+            out.append({"url": r["url"], "license": (r.get("license") or "").lower(), "source_page": r.get("foreign_landing_url", "")})
+    return out
 
 
 def search_commons(query, limit=10):
     api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-           f"&gsrsearch={urllib.parse.quote(query + ' filetype:bitmap')}&gsrnamespace=6&gsrlimit={limit}"
-           "&prop=imageinfo&iiprop=url|size&iiurlwidth=800")
+           f"&gsrsearch={urllib.parse.quote(query)}&gsrnamespace=6&gsrlimit={limit}"
+           "&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=800")
     data = json.loads(_fetch(api))
     out = []
     for page in (data.get("query", {}).get("pages", {}) or {}).values():
         for ii in page.get("imageinfo", []):
-            if ii.get("width", 0) >= 200:
-                out.append(ii.get("thumburl") or ii.get("url"))
+            if ii.get("width", 0) < 300:
+                continue
+            lic = ((ii.get("extmetadata", {}).get("LicenseShortName", {}) or {}).get("value") or "").lower()
+            out.append({"url": ii.get("thumburl") or ii.get("url"), "license": lic, "source_page": ii.get("descriptionurl", "")})
     return out
+
+
+def _plain(urls, limit):
+    return [{"url": u, "license": "unknown", "source_page": ""} for u in urls[:limit]]
 
 
 def search_bing(query, limit=10):
     html = _fetch("https://www.bing.com/images/search?q=" + urllib.parse.quote(query)).decode("utf-8", "ignore")
-    return re.findall(r'murl&quot;:&quot;(https?://[^&]+)', html)[:limit]
+    return _plain(re.findall(r'murl&quot;:&quot;(https?://[^&]+)', html), limit)
 
 
 def search_duckduckgo(query, limit=10):
@@ -83,7 +126,7 @@ def search_duckduckgo(query, limit=10):
     vqd = m.group(1)
     api = f"https://duckduckgo.com/i.js?l=us-en&o=json&q={urllib.parse.quote(query)}&vqd={vqd}"
     data = json.loads(_fetch(api))
-    return [r["image"] for r in data.get("results", [])[:limit] if r.get("image")]
+    return _plain([r["image"] for r in data.get("results", []) if r.get("image")], limit)
 
 
 BACKENDS = {
@@ -94,7 +137,7 @@ BACKENDS = {
 }
 
 
-def fetch(out_dir, queries=None, limit_per_query=10, backend="duckduckgo"):
+def fetch(out_dir, queries=None, limit_per_query=10, backend="auto", allow_unlicensed=False, min_side=300, max_aspect=4.0):
     os.makedirs(out_dir, exist_ok=True)
     manifest_path = os.path.join(out_dir, "manifest.csv")
     rows = []
@@ -120,7 +163,13 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="duckduckgo"):
             if not urls:
                 print(f"[warn] all backends failed for {q!r}")
                 continue
-            for u in urls:
+            for item in urls:
+                u = item["url"]
+                lic = (item.get("license") or "").lower()
+                if lic and lic not in ALLOWED_LICENSES:
+                    continue
+                if not lic and not allow_unlicensed:
+                    continue
                 try:
                     blob = _fetch(u)
                 except Exception:
@@ -137,8 +186,10 @@ def fetch(out_dir, queries=None, limit_per_query=10, backend="duckduckgo"):
                 path = os.path.join(folder, sha[:16] + ext)
                 with open(path, "wb") as f:
                     f.write(blob)
-                rows.append({"class_label": label, "query": q, "image_url": u, "local_path": path, "sha1": sha, "status": "pending", "notes": ""})
-                print(f"saved {label}: {path}")
+                rows.append({"class_label": label, "query": q, "image_url": u, "local_path": path, "sha1": sha,
+                             "license": lic or "unknown", "source_page": item.get("source_page", ""),
+                             "status": "pending", "notes": ""})
+                print(f"saved {label} [{lic or 'unknown'}]: {path}")
     with open(manifest_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -216,6 +267,7 @@ def main(argv=None):
     p.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "web_images"))
     p.add_argument("--limit", type=int, default=10, help="max images per query")
     p.add_argument("--backend", default="auto", choices=["auto", "openverse", "commons", "bing", "duckduckgo"], help="auto = try openverse, commons, bing, duckduckgo in order until one works")
+    p.add_argument("--allow-unlicensed", action="store_true", help="also keep images with unknown license from bing/duckduckgo (default: only CC0/PDM/CC-BY/CC-BY-SA from openverse/commons)")
     p.add_argument("--classes", default=None, help="comma-separated class labels to fetch (default: all)")
     a = sub.add_parser("approve", help="interactive approval of pending images")
     a.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "web_images"))
@@ -227,7 +279,7 @@ def main(argv=None):
         if getattr(args, "classes", None):
             keep = set(args.classes.split(","))
             qs = {k: v for k, v in SEARCH_QUERIES.items() if k in keep}
-        rows = fetch(args.out, queries=qs, limit_per_query=args.limit, backend=args.backend)
+        rows = fetch(args.out, queries=qs, limit_per_query=args.limit, backend=args.backend, allow_unlicensed=args.allow_unlicensed)
         print(f"manifest: {len(rows)} images")
     elif args.command == "approve":
         approve(args.out)

@@ -1,30 +1,135 @@
 {
   "note": "Per-component mass data. If 'variants' are present, the YOLO bounding box only selects the size variant and the weighed variant mass is used. Otherwise the typical (datasheet-average) mass 'typical_mass_g' is used as a fallback until scale weights are available.",
-  "resistor": {"typical_mass_g": 0.005, "variants": [
-    {"name": "0402", "w_px": 20, "h_px": 10, "mass_g": 0.0010},
-    {"name": "0603", "w_px": 32, "h_px": 16, "mass_g": 0.0040},
-    {"name": "0805", "w_px": 40, "h_px": 20, "mass_g": 0.0080}
-  ]},
-  "mlcc": {"typical_mass_g": 0.006, "variants": [
-    {"name": "0402", "w_px": 20, "h_px": 10, "mass_g": 0.0012},
-    {"name": "0603", "w_px": 32, "h_px": 16, "mass_g": 0.0045},
-    {"name": "0805", "w_px": 40, "h_px": 20, "mass_g": 0.0110}
-  ]},
-  "ic": {"typical_mass_g": 0.15, "variants": [
-    {"name": "soic8", "w_px": 80, "h_px": 100, "mass_g": 0.0600},
-    {"name": "qfp32", "w_px": 140, "h_px": 140, "mass_g": 0.2500},
-    {"name": "qfn16", "w_px": 70, "h_px": 70, "mass_g": 0.0300}
-  ]},
-  "connector": {"typical_mass_g": 0.6, "variants": [
-    {"name": "pin_header_2x5", "w_px": 100, "h_px": 40, "mass_g": 0.9000},
-    {"name": "usb_c", "w_px": 90, "h_px": 35, "mass_g": 0.4500}
-  ]},
-  "tantalum_capacitor": {"typical_mass_g": 0.08},
-  "coil": {"typical_mass_g": 0.05},
-  "oscillator": {"typical_mass_g": 0.02},
-  "aluminium_film_capacitor": {"typical_mass_g": 0.5},
-  "aluminium_electrolytic": {"typical_mass_g": 1.2},
-  "diode": {"typical_mass_g": 0.01},
-  "varistor": {"typical_mass_g": 0.05},
-  "shielded": {"typical_mass_g": 0.3}
+  "resistor": {
+    "typical_mass_g": 0.005,
+    "variants": [
+      {
+        "name": "0402",
+        "w_px": 20,
+        "h_px": 10,
+        "mass_g": 0.001,
+        "w_mm": 1.0,
+        "h_mm": 0.5
+      },
+      {
+        "name": "0603",
+        "w_px": 32,
+        "h_px": 16,
+        "mass_g": 0.004,
+        "w_mm": 1.6,
+        "h_mm": 0.8
+      },
+      {
+        "name": "0805",
+        "w_px": 40,
+        "h_px": 20,
+        "mass_g": 0.008,
+        "w_mm": 2.0,
+        "h_mm": 1.25
+      }
+    ]
+  },
+  "mlcc": {
+    "typical_mass_g": 0.006,
+    "variants": [
+      {
+        "name": "0402",
+        "w_px": 20,
+        "h_px": 10,
+        "mass_g": 0.0012,
+        "w_mm": 1.0,
+        "h_mm": 0.5
+      },
+      {
+        "name": "0603",
+        "w_px": 32,
+        "h_px": 16,
+        "mass_g": 0.0045,
+        "w_mm": 1.6,
+        "h_mm": 0.8
+      },
+      {
+        "name": "0805",
+        "w_px": 40,
+        "h_px": 20,
+        "mass_g": 0.011,
+        "w_mm": 2.0,
+        "h_mm": 1.25
+      }
+    ]
+  },
+  "ic": {
+    "typical_mass_g": 0.15,
+    "variants": [
+      {
+        "name": "soic8",
+        "w_px": 80,
+        "h_px": 100,
+        "mass_g": 0.06,
+        "w_mm": 4.9,
+        "h_mm": 3.9
+      },
+      {
+        "name": "qfp32",
+        "w_px": 140,
+        "h_px": 140,
+        "mass_g": 0.25,
+        "w_mm": 7.0,
+        "h_mm": 7.0
+      },
+      {
+        "name": "qfn16",
+        "w_px": 70,
+        "h_px": 70,
+        "mass_g": 0.03,
+        "w_mm": 4.0,
+        "h_mm": 4.0
+      }
+    ]
+  },
+  "connector": {
+    "typical_mass_g": 0.6,
+    "variants": [
+      {
+        "name": "pin_header_2x5",
+        "w_px": 100,
+        "h_px": 40,
+        "mass_g": 0.9,
+        "w_mm": 12.7,
+        "h_mm": 25.4
+      },
+      {
+        "name": "usb_c",
+        "w_px": 90,
+        "h_px": 35,
+        "mass_g": 0.45,
+        "w_mm": 8.4,
+        "h_mm": 2.6
+      }
+    ]
+  },
+  "tantalum_capacitor": {
+    "typical_mass_g": 0.08
+  },
+  "coil": {
+    "typical_mass_g": 0.05
+  },
+  "oscillator": {
+    "typical_mass_g": 0.02
+  },
+  "aluminium_film_capacitor": {
+    "typical_mass_g": 0.5
+  },
+  "aluminium_electrolytic": {
+    "typical_mass_g": 1.2
+  },
+  "diode": {
+    "typical_mass_g": 0.01
+  },
+  "varistor": {
+    "typical_mass_g": 0.05
+  },
+  "shielded": {
+    "typical_mass_g": 0.3
+  }
 }

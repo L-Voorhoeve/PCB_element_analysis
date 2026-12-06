@@ -35,6 +35,17 @@ def test_unknown_label_raises():
         pick_variant("led", 5, 5, VARIANTS)
 
 
+def test_mm_per_px_uses_real_package_dimensions():
+    from pcb_crm.pipeline import load_variants
+    variants = load_variants()
+    mm_per_px = 0.05
+    v = pick_variant("mlcc", 32, 16, variants, mm_per_px=mm_per_px)
+    assert v["name"] == "0603"
+    assert v["w_mm"] == pytest.approx(1.6)
+    v = pick_variant("mlcc", 20, 10, variants, mm_per_px=mm_per_px)
+    assert v["name"] == "0402"
+
+
 def test_load_detections_json(tmp_path):
     p = tmp_path / "dets.json"
     p.write_text('{"detections": [{"image": "i.jpg", "label": "Resistor", "confidence": 0.5, "bbox": [1, 2, 40, 20]}]}')

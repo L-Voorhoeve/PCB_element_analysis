@@ -33,7 +33,7 @@ def load_detections(path):
     return dets
 
 
-def pick_variant(label, w_px, h_px, variants):
+def pick_variant(label, w_px, h_px, variants, mm_per_px=None):
     table = variants.get(label)
     if isinstance(table, dict):
         table = table.get("variants")
@@ -42,28 +42,31 @@ def pick_variant(label, w_px, h_px, variants):
     best = None
     best_d = None
     for v in table:
-        d = (float(v["w_px"]) - w_px) ** 2 + (float(v["h_px"]) - h_px) ** 2
+        if mm_per_px and v.get("w_mm") and v.get("h_mm"):
+            d = (float(v["w_mm"]) - w_px * mm_per_px) ** 2 + (float(v["h_mm"]) - h_px * mm_per_px) ** 2
+        else:
+            d = (float(v["w_px"]) - w_px) ** 2 + (float(v["h_px"]) - h_px) ** 2
         if best_d is None or d < best_d:
             best_d = d
             best = v
     return best
 
 
-def component_masses(detections, variants):
+def component_masses(detections, variants, mm_per_px=None):
     groups = {}
     for det in detections:
         entry = variants.get(det.label)
         if entry is None:
             raise KeyError(f"no size variants registered for component '{det.label}'")
         if isinstance(entry, dict) and entry.get("variants"):
-            v = pick_variant(det.label, det.w, det.h, variants)
+            v = pick_variant(det.label, det.w, det.h, variants, mm_per_px=mm_per_px)
             vname = v["name"]
             unit = float(v["mass_g"])
         elif isinstance(entry, dict) and entry.get("typical_mass_g") is not None:
             vname = "typical"
             unit = float(entry["typical_mass_g"])
         elif isinstance(entry, list):
-            v = pick_variant(det.label, det.w, det.h, variants)
+            v = pick_variant(det.label, det.w, det.h, variants, mm_per_px=mm_per_px)
             vname = v["name"]
             unit = float(v["mass_g"])
         else:

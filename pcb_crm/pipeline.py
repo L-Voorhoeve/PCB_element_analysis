@@ -13,8 +13,8 @@ def load_variants(path=None):
         return json.load(f)
 
 
-def assess(detections, comp_map, variants, normalize=False, composition_source=""):
-    comp_masses = detection.component_masses(detections, variants)
+def assess(detections, comp_map, variants, normalize=False, composition_source="", mm_per_px=None):
+    comp_masses = detection.component_masses(detections, variants, mm_per_px=mm_per_px)
 
     element_masses_kg = {}
     per_component_elements = {}
@@ -68,12 +68,12 @@ def assess(detections, comp_map, variants, normalize=False, composition_source="
     return results
 
 
-def run(detections_path, components_xlsx, out_dir, normalize=False, variants_path=None):
+def run(detections_path, components_xlsx, out_dir, normalize=False, variants_path=None, mm_per_px=None):
     os.makedirs(out_dir, exist_ok=True)
     variants = load_variants(variants_path)
     detections = detection.load_detections(detections_path)
     comp_data = composition.load_composition(components_xlsx, normalize=normalize)
-    results = assess(detections, comp_data["composition"], variants, normalize=normalize, composition_source=comp_data["source"])
+    results = assess(detections, comp_data["composition"], variants, normalize=normalize, composition_source=comp_data["source"], mm_per_px=mm_per_px)
     results["composition_rows"] = comp_data.get("rows", [])
 
     results_path = os.path.join(out_dir, "results.json")

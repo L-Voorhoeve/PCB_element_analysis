@@ -135,16 +135,16 @@ def render_materials_panel(results, title="Material estimate", width=460):
     return panel
 
 
-def assess_frame(predictions, image_name, comp_map, variants, class_map, normalize=False):
+def assess_frame(predictions, image_name, comp_map, variants, class_map, normalize=False, mm_per_px=None):
     detections = predictions_to_detections(predictions, image_name, class_map)
     return pipeline.assess(detections, comp_map, variants, normalize=normalize,
-                           composition_source="components.xlsx")
+                           composition_source="components.xlsx", mm_per_px=mm_per_px)
 
 
 def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_THRESHOLD,
               use_sahi=True, slice_h=SLICE_HEIGHT, slice_w=SLICE_WIDTH,
               overlap_h=OVERLAP_HEIGHT_RATIO, overlap_w=OVERLAP_WIDTH_RATIO,
-              variants_path=None, show=False, normalize=False):
+              variants_path=None, show=False, normalize=False, mm_per_px=None):
     import cv2
     frame = cv2.imread(image_path)
     if frame is None:
@@ -154,7 +154,7 @@ def run_image(image_path, model_path, components_xlsx, out_dir, conf=CONFIDENCE_
     comp_data = composition.load_composition(components_xlsx, normalize=normalize)
     variants = pipeline.load_variants(variants_path)
     class_map = load_class_map()
-    results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map, normalize=normalize)
+    results = assess_frame(preds, os.path.basename(image_path), comp_data["composition"], variants, class_map, normalize=normalize, mm_per_px=mm_per_px)
     results["composition_rows"] = comp_data.get("rows", [])
     annotated, _ = draw_predictions(frame, preds, class_colors, f"{'SAHI' if use_sahi else 'YOLO'} ({len(preds)} detections)")
     panel = render_materials_panel(results)
@@ -195,7 +195,7 @@ def save_outputs(results, annotated, panel, out_dir):
 def run_live(model_path, camera_index, components_xlsx, out_dir="output/live", conf=CONFIDENCE_THRESHOLD,
              slice_h=SLICE_HEIGHT, slice_w=SLICE_WIDTH,
              overlap_h=OVERLAP_HEIGHT_RATIO, overlap_w=OVERLAP_WIDTH_RATIO,
-             variants_path=None, normalize=False):
+             variants_path=None, normalize=False, mm_per_px=None):
     import cv2
     import time
     model, detection_model, class_colors = _load_models(model_path, conf)
@@ -220,7 +220,7 @@ def run_live(model_path, camera_index, components_xlsx, out_dir="output/live", c
             t0 = time.perf_counter()
             preds = sahi_predict(frame, detection_model, slice_h, slice_w, overlap_h, overlap_w)
             sahi_time = time.perf_counter() - t0
-            results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map, normalize=normalize)
+            results = assess_frame(preds, "camera", comp_data["composition"], variants, class_map, normalize=normalize, mm_per_px=mm_per_px)
             results["composition_rows"] = comp_data.get("rows", [])
             annotated, _ = draw_predictions(frame, preds, class_colors, f"SAHI ({sahi_time:.2f}s)")
             panel = render_materials_panel(results)
@@ -250,12 +250,13 @@ def main(argv=None):
     parser.add_argument("--no-sahi", action="store_true", help="use plain YOLO instead of SAHI sliced prediction")
     parser.add_argument("--show", action="store_true", help="show window in image mode")
     parser.add_argument("--normalize", action="store_true", help="normalize each component composition to 100 wt%%")
+    parser.add_argument("--mm-per-px", type=float, default=None, help="pixel scale from a marker/fiducial of known size (mm per pixel); variant matching then uses real package dimensions")
     args = parser.parse_args(argv)
     if args.image:
         run_image(args.image, args.model, args.components, args.out, conf=args.conf,
-                  use_sahi=not args.no_sahi, show=args.show, normalize=args.normalize)
+                  use_sahi=not args.no_sahi, show=args.show, normalize=args.normalize, mm_per_px=args.mm_per_px)
     else:
-        run_live(args.model, args.camera, args.components, out_dir=args.out, conf=args.conf, normalize=args.normalize)
+        run_live(args.model, args.camera, args.components, out_dir=args.out, conf=args.conf, normalize=args.normalize, mm_per_px=args.mm_per_px)
 
 
 if __name__ == "__main__":

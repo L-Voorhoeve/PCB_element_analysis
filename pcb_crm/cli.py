@@ -12,8 +12,9 @@ def main(argv=None):
     p.add_argument("--out", required=True, help="output directory for results.json and report.html")
     p.add_argument("--normalize", action="store_true", help="normalize each component composition to 100 wt%")
     p.add_argument("--variants", default=None, help="optional custom component size-variant table (JSON)")
+    p.add_argument("--mm-per-px", type=float, default=None, help="pixel scale from a marker/fiducial of known size (mm per pixel); variant matching then uses real package dimensions (w_mm/h_mm)")
     args = parser.parse_args(argv)
-    out = run(args.detections, args.components, args.out, normalize=args.normalize, variants_path=args.variants)
+    out = run(args.detections, args.components, args.out, normalize=args.normalize, variants_path=args.variants, mm_per_px=args.mm_per_px)
     print(f"results: {out['results_json']}")
     print(f"report:  {out['report_html']}")
     t = out["results"]["totals"]

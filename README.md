@@ -71,6 +71,18 @@ python -m pcb_crm.segment --images pcb_images/ --boxes annotations.json --out ou
 
 Class names are mapped through `class_map.json` like the live app. Masks can later refine size-variant picking (mask area vs bbox).
 
+## Harvesting web images per component class (with human approval)
+
+`scripts/web_images.py` implements keyword-based image harvesting per class + human-in-the-loop approval:
+
+```bash
+python scripts/web_images.py fetch --out data/web_images --limit 10            # search & download per class, manifest.csv with url/sha1/status
+python scripts/web_images.py approve --out data/web_images                    # show each pending image + class; y=approve n=reject s=skip q=quit
+python scripts/web_images.py export --out data/web_images                     # classes.txt for approved images
+```
+
+Approved images land in `data/web_images/approved/<class>/`. Run your YOLOv26/SAHI detector (or `pcb_crm.segment` with SAM box prompts) on `approved/` to generate boxes/masks, then merge with your hand annotations. Keyword queries per class are in `SEARCH_QUERIES` at the top of the script; backends: DuckDuckGo (default) or Wikimedia Commons (`--backend commons`). Respect robots.txt/licenses of the source sites.
+
 ## Tests
 
 ```bash

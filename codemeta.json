@@ -1,0 +1,15 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "pcb_crm (PCB_element_analysis)",
+  "description": "YOLO/SAHI PCB component detection to per-variant masses, element composition (SEM-EDX + traceable literature), EU CRM/SRM mass per Reg. (EU) 2024/1252 Annex I/II, value per USGS MCS 2025, cradle-to-gate CO2e per Nuss & Eckelman 2014 SI Table S38, HTML periodic-table report.",
+  "codeRepository": "https://github.com/L-Voorhoeve/PCB_element_analysis",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "version": "0.1.0",
+  "programmingLanguage": ["Python"],
+  "operatingSystem": ["Linux", "Windows", "macOS"],
+  "softwareRequirements": ["Python >= 3.10", "pandas", "openpyxl", "ultralytics", "sahi", "opencv-python"],
+  "author": [{"@type": "Person", "familyName": "Voorhoeve", "givenName": "L."}],
+  "dateCreated": "2026-12-01",
+  "keywords": ["PCB", "critical raw materials", "YOLO", "SAHI", "SAM", "LCA"]
+}

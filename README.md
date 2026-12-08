@@ -91,6 +91,15 @@ Search precision & licensing: queries in `SEARCH_QUERIES` are site-restricted (d
 python -m pytest tests -q
 ```
 
+## FAIR compliance
+
+Assessed against the FAIR principles for research software (Garcia et al., Sci. Data 9:622, 2022, doi:10.1038/s41597-022-01710-x):
+
+- **Findable**: public GitHub repo with rich metadata (`CITATION.cff`, `codemeta.json`); to get a persistent identifier (DOI), archive a release on Zenodo and add the DOI badge here.
+- **Accessible**: retrievable over standard HTTPS; metadata files remain even if the repo moves.
+- **Interoperable**: Python + JSON/CSV/XLSX data files (machine-readable); all reference data carry source/DOI; CLI + importable package API.
+- **Reusable**: MIT `LICENSE`, versioned `pyproject.toml`, pinned-minimum `requirements*.txt`, test suite (`python -m pytest tests -q`), provenance recorded per data row (SEM-EDX source workbook, literature CSV with url/license, USGS/EU/LCA sources).
+
 ## References
 
 - Regulation (EU) 2024/1252, Annex I (17 SRMs) and Annex II (34 CRMs), OJ L, 3.5.2024 — EUR-Lex.

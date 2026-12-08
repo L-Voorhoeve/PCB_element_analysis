@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PCB_element_analysis: pcb_crm — YOLO/SAHI PCB component detection to CRM/SRM mass, value and cradle-to-gate CO2e estimates"
+authors:
+  - family-names: Voorhoeve
+    given-names: L.
+    affiliation: "L-Voorhoeve"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/L-Voorhoeve/PCB_element_analysis"
+url: "https://github.com/L-Voorhoeve/PCB_element_analysis"
+keywords:
+  - PCB
+  - critical raw materials
+  - YOLO
+  - SAHI
+  - SAM
+  - LCA
+  - Reg. (EU) 2024/1252
+abstract: "Pipeline that turns YOLO/SAHI object detections on PCB images into per-size-variant component masses, element composition from SEM-EDX/literature tables, EU CRM/SRM mass (Reg. (EU) 2024/1252 Annex I/II), metal value (USGS MCS 2025) and cradle-to-gate CO2e (Nuss & Eckelman 2014, SI Table S38), with an HTML periodic-table report."
+references:
+  - type: article
+    authors:
+      - family-names: Nuss
+        given-names: Philip
+      - family-names: Eckelman
+        given-names: Matthew J.
+    title: "Life Cycle Assessment of Metals: A Scientific Synthesis"
+    journal: "PLoS ONE"
+    volume: 9
+    issue: 7
+    pages: e101298
+    year: 2014
+    doi: "10.1371/journal.pone.0101298"
+  - type: article
+    title: "Regulation (EU) 2024/1252 ... establishing a framework for ensuring a secure and sustainable supply of critical raw materials"
+    year: 2024
+    doi: "10.3030/32024r1252"
+  - type: report
+    authors:
+      - family-names: USGS
+    title: "Mineral Commodity Summaries 2025"
+    year: 2025
+    doi: "10.3133/mcs2025"
